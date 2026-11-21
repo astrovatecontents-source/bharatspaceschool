@@ -1,12 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone, Linkedin, Instagram, Youtube, Twitter } from "lucide-react";
 import { Logo } from "./Logo";
-import { programs } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-deep">
-      <div className="starfield opacity-40" />
+    <footer className="relative overflow-hidden border-t border-border">
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
@@ -32,13 +30,12 @@ export function Footer() {
           <div>
             <h4 className="eyebrow mb-4">Programs</h4>
             <ul className="space-y-2.5 text-sm">
-              {programs.slice(0, 5).map((p) => (
-                <li key={p.id}>
-                  <Link to="/programs" className="text-muted-foreground hover:text-foreground">
-                    {p.title}
-                  </Link>
-                </li>
-              ))}
+              <li className="text-muted-foreground">Announcing soon</li>
+              <li>
+                <Link to="/programs" className="text-muted-foreground hover:text-foreground">
+                  View programmes page
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -62,7 +59,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 rounded-2xl border border-border bg-surface/70 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 rounded-2xl border border-border glass p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground">
             <span className="font-semibold text-foreground">Bharat Space School</span> is an initiative of the{" "}
             <span className="text-foreground">Internship & Talent Development Dept.</span>,{" "}

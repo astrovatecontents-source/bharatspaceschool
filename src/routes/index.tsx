@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Quote, Sparkles, Star } from "lucide-react";
+import { ArrowRight, CheckCircle2, Quote, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
@@ -13,7 +13,8 @@ import { RocketTrajectory } from "@/components/site/RocketTrajectory";
 import { StatCounter } from "@/components/site/StatCounter";
 import { PartnerMarquee } from "@/components/site/PartnerMarquee";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { faqs, programs, stats, steps, testimonials, SCHOLARSHIP_TEST_DATE } from "@/data/site";
+import { faqs, stats, steps, testimonials, SCHOLARSHIP_TEST_DATE } from "@/data/site";
+import { ProgramsComingSoon } from "@/components/site/ProgramsComingSoon";
 import heroImg from "@/assets/hero-student.jpg";
 
 export const Route = createFileRoute("/")({
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Job-ready space-tech programs in satellites, space data & AI, propulsion and mission ops — with internships at Astrovate Space.",
+          "Job-ready space-tech training with mission engineers, real projects and internships at Astrovate Space and leading space organisations.",
       },
       { property: "og:title", content: "Launch Your Career in India's Space Economy | Bharat Space School" },
       {
@@ -54,8 +55,7 @@ function Home() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-space">
-      <div className="starfield" />
+    <section className="hero-beam overflow-hidden">
       <RocketTrajectory />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-20">
         <div className="reveal">
@@ -124,7 +124,7 @@ function Hero() {
 
 function Stats() {
   return (
-    <section className="relative border-y border-border bg-deep">
+    <section className="relative border-y border-border">
       <div className="mx-auto grid max-w-7xl grid-cols-2 divide-border px-4 sm:px-6 lg:grid-cols-4 lg:divide-x">
         {stats.map((s) => (
           <div key={s.label} className="px-4 py-10 text-center lg:py-12">
@@ -162,32 +162,16 @@ function ProgramsPreview() {
               Pick your orbit. <span className="text-primary">Get mission-ready.</span>
             </>
           }
-          subtitle="Industry-designed tracks built around the roles India's space startups and agencies are hiring for right now."
+          subtitle="Industry-designed programmes built around the roles India's space startups and agencies are hiring for. Full details are coming soon."
         />
         <Button asChild variant="glass" size="pill">
           <Link to="/programs">
-            View all programs <ArrowRight />
+            Programmes page <ArrowRight />
           </Link>
         </Button>
       </div>
-      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {programs.slice(0, 4).map((p) => (
-          <Link
-            key={p.id}
-            to="/programs"
-            className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card-gradient p-6 transition-all hover:-translate-y-1 hover:border-accent/40 hover:shadow-cyan"
-          >
-            <span className="grid size-12 place-items-center rounded-2xl bg-accent/10 text-accent">
-              <p.icon className="size-6" />
-            </span>
-            <h3 className="mt-6 text-lg font-semibold leading-snug">{p.title}</h3>
-            <p className="mt-3 flex-1 text-sm text-muted-foreground">{p.tagline}</p>
-            <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-sm">
-              <span className="font-mono text-xs text-muted-foreground">{p.duration}</span>
-              <ArrowUpRight className="size-5 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </div>
-          </Link>
-        ))}
+      <div className="mt-12">
+        <ProgramsComingSoon />
       </div>
     </section>
   );
@@ -195,8 +179,7 @@ function ProgramsPreview() {
 
 function HowItWorks() {
   return (
-    <section className="relative overflow-hidden bg-surface py-24">
-      <div className="grid-lines absolute inset-0 opacity-60" />
+    <section className="relative overflow-hidden border-y border-border py-24">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="How it works"
@@ -226,14 +209,6 @@ function HowItWorks() {
   );
 }
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .slice(0, 2);
-}
-
 function Testimonials() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
@@ -249,21 +224,26 @@ function Testimonials() {
         <CarouselContent className="-ml-5">
           {testimonials.map((t) => (
             <CarouselItem key={t.name} className="pl-5 md:basis-1/2 lg:basis-1/3">
-              <figure className="flex h-full flex-col rounded-3xl border border-border bg-card-gradient p-7">
-                <Quote className="size-8 text-primary" />
-                <blockquote className="mt-5 flex-1 text-base leading-relaxed">"{t.quote}"</blockquote>
-                <figcaption className="mt-7 flex items-center gap-4 border-t border-border pt-5">
-                  <span className="grid size-12 place-items-center rounded-full bg-cyan-glow font-display text-sm font-bold text-accent-foreground">
-                    {initials(t.name)}
-                  </span>
+              <figure className="glass flex h-full flex-col rounded-3xl p-7">
+                <figcaption className="flex items-center gap-4">
+                  <img
+                    src={t.photo}
+                    alt={`Portrait of ${t.name}`}
+                    loading="lazy"
+                    width={88}
+                    height={88}
+                    className="size-22 shrink-0 rounded-2xl object-cover ring-2 ring-primary/40"
+                  />
                   <div>
-                    <p className="font-semibold">{t.name}</p>
+                    <p className="text-lg font-semibold">{t.name}</p>
                     <p className="text-xs text-muted-foreground">{t.from}</p>
                     <p className="mt-1 text-xs text-accent">
                       {t.role} · {t.company}
                     </p>
                   </div>
                 </figcaption>
+                <Quote className="mt-6 size-7 text-primary" />
+                <blockquote className="mt-3 flex-1 text-base leading-relaxed">"{t.quote}"</blockquote>
               </figure>
             </CarouselItem>
           ))}
@@ -279,7 +259,7 @@ function Testimonials() {
 
 function Faq() {
   return (
-    <section className="border-t border-border bg-deep py-24">
+    <section className="border-t border-border py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
         <SectionHeading
           align="left"
@@ -312,8 +292,7 @@ function Faq() {
 function FinalCta() {
   return (
     <section className="px-4 py-24 sm:px-6">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-primary/30 bg-surface px-6 py-16 text-center sm:px-12">
-        <div className="starfield" />
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-primary/30 glass px-6 py-16 text-center sm:px-12">
         <div className="absolute -left-20 -top-20 size-72 rounded-full bg-primary/20 blur-3xl" />
         <div className="absolute -bottom-24 -right-16 size-80 rounded-full bg-accent/15 blur-3xl" />
         <div className="relative">

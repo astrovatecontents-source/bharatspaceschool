@@ -54,10 +54,12 @@ export const Route = createFileRoute("/apply")({
   component: ApplyPage,
 });
 
+const TBA_TRACK = "to-be-announced";
+
 const STEPS = [
   { title: "Personal details", icon: User },
   { title: "Education", icon: GraduationCap },
-  { title: "Track choice", icon: Target },
+  { title: "Programme & batch", icon: Target },
   { title: "Motivation", icon: Sparkles },
 ] as const;
 
@@ -81,7 +83,7 @@ function ApplyPage() {
       institution: "",
       stream: "",
       motivation: "",
-      track: validTrack ?? "",
+      track: validTrack ?? (programs.length === 0 ? TBA_TRACK : ""),
     },
   });
   const {
@@ -111,7 +113,7 @@ function ApplyPage() {
       id: `BSS-27-${Math.floor(100000 + Math.random() * 900000)}`,
       name: values.fullName.split(" ")[0] ?? values.fullName,
       email: values.email,
-      track: program?.title ?? values.track,
+      track: program?.title ?? "Bharat Space School (programme to be announced)",
     });
     scrollTop();
   };
@@ -124,8 +126,7 @@ function ApplyPage() {
   const motivationLength = watch("motivation")?.length ?? 0;
 
   return (
-    <section className="relative overflow-hidden bg-space">
-      <div className="starfield" />
+    <section className="hero-beam overflow-hidden">
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.8fr_1.4fr] lg:py-20">
         <aside className="lg:sticky lg:top-32 lg:self-start">
           <p className="eyebrow">Apply · {NEXT_COHORT} cohort</p>
@@ -252,8 +253,18 @@ function ApplyPage() {
             {step === 2 && (
               <div className="space-y-7">
                 <div>
-                  <Label className="text-sm font-semibold">Which track excites you most?</Label>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Track">
+                  <Label className="text-sm font-semibold">Programme</Label>
+                  {programs.length === 0 && (
+                    <div className="mt-3 flex items-start gap-3 rounded-2xl border border-accent/40 bg-accent/5 p-4">
+                      <Rocket className="mt-0.5 size-5 shrink-0 text-accent" />
+                      <p className="text-sm text-muted-foreground">
+                        <span className="font-semibold text-foreground">Programmes are being announced soon.</span>{" "}
+                        Submit your application now and we'll share the programme list with you to choose from
+                        before the scholarship test.
+                      </p>
+                    </div>
+                  )}
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Programme">
                     {programs.map((p) => {
                       const active = selectedTrack === p.id;
                       return (
@@ -441,8 +452,7 @@ function SuccessScreen({ id, name, email, track }: { id: string; name: string; e
     encodeURIComponent("Online scholarship test. Your slot link will arrive by email.");
 
   return (
-    <section className="relative overflow-hidden bg-space">
-      <div className="starfield" />
+    <section className="hero-beam overflow-hidden">
       <div className="relative mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:py-24">
         <div className="reveal mx-auto grid size-20 place-items-center rounded-full bg-success/15 text-success">
           <CheckCircle2 className="size-10" />
@@ -488,7 +498,7 @@ function SuccessScreen({ id, name, email, track }: { id: string; name: string; e
 
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <Button asChild variant="orbit" size="xl">
-            <Link to="/programs">Explore your track</Link>
+            <Link to="/programs">See programmes</Link>
           </Button>
           <Button asChild variant="glass" size="xl">
             <Link to="/">Back to home</Link>

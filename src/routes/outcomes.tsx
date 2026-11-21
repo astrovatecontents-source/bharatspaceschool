@@ -46,10 +46,10 @@ const roleBars = [
 ];
 
 const projects = [
-  { img: cubesatImg, title: "Project Nakshatra-1U", track: "Satellite Systems", text: "A learner-built 1U CubeSat power and OBC stack, now in qualification testing." },
-  { img: dataImg, title: "Coastal Watch AI", track: "Space Data & AI", text: "Detecting ship activity and algal blooms along India's coastline from open satellite data." },
-  { img: propulsionImg, title: "Agni-H Hybrid Motor", track: "Rocket Propulsion", text: "A 500 N hybrid motor designed, built and static-fired by a 6-learner team." },
-  { img: missionImg, title: "BSS-01 Ops Simulation", track: "Mission Operations", text: "A 72-hour simulated mission with live anomalies, pass planning and command uplinks." },
+  { img: cubesatImg, title: "Project Nakshatra-1U", track: "Satellites", text: "A learner-built 1U CubeSat power and OBC stack, now in qualification testing." },
+  { img: dataImg, title: "Coastal Watch AI", track: "Earth observation", text: "Detecting ship activity and algal blooms along India's coastline from open satellite data." },
+  { img: propulsionImg, title: "Agni-H Hybrid Motor", track: "Propulsion", text: "A 500 N hybrid motor designed, built and static-fired by a 6-learner team." },
+  { img: missionImg, title: "BSS-01 Ops Simulation", track: "Mission ops", text: "A 72-hour simulated mission with live anomalies, pass planning and command uplinks." },
 ];
 
 const pathway = [
@@ -78,8 +78,7 @@ function initials(name: string) {
 function OutcomesPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-space">
-        <div className="starfield" />
+      <section className="hero-beam overflow-hidden">
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 lg:pt-24">
           <SectionHeading
             eyebrow="Outcomes & Internships"
@@ -128,8 +127,7 @@ function OutcomesPage() {
       </section>
 
       {/* Internship pathway */}
-      <section className="relative overflow-hidden border-y border-border bg-deep py-24">
-        <div className="grid-lines absolute inset-0 opacity-50" />
+      <section className="relative overflow-hidden border-y border-border py-24">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Internship pathway"
@@ -188,7 +186,7 @@ function OutcomesPage() {
       </section>
 
       {/* Project gallery */}
-      <section className="bg-surface py-24">
+      <section className="border-t border-border py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Project showcase"

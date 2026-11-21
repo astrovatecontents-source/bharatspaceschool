@@ -3,13 +3,6 @@ const PATH = "M -40 760 C 260 700, 420 560, 620 420 S 980 120, 1500 -40";
 export function RocketTrajectory() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {/* Orbital rings */}
-      <div className="absolute -right-48 -top-48 size-[720px] rounded-full border border-accent/10" />
-      <div className="absolute -right-24 -top-24 size-[480px] rounded-full border border-dashed border-primary/15 animate-orbit" />
-      <div className="absolute -right-72 -top-72 size-[960px] rounded-full border border-accent/5 animate-orbit-reverse">
-        <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 rounded-full bg-accent shadow-cyan" />
-      </div>
-
       <svg className="absolute inset-0 size-full" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="trail" x1="0" y1="1" x2="1" y2="0">

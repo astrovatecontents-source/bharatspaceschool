@@ -2,22 +2,23 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { ProgramCard } from "@/components/site/ProgramCard";
+import { ProgramsComingSoon } from "@/components/site/ProgramsComingSoon";
 import { programs, type Domain, type Level } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/programs")({
   head: () => ({
     meta: [
-      { title: "Space-Tech Programs — Satellites, Space AI, Propulsion | Bharat Space School" },
+      { title: "Programmes | Bharat Space School by Astrovate Space" },
       {
         name: "description",
         content:
-          "Explore career tracks in Satellite Systems, Space Data & AI, Rocket Propulsion, Mission Operations and more — with curriculum, projects and mentors.",
+          "Bharat Space School's space-tech programmes, with capstone projects and internship pathways at Astrovate Space. Programme details announced soon.",
       },
       { property: "og:title", content: "Programs | Bharat Space School" },
       {
         property: "og:description",
-        content: "Industry-designed space-tech tracks with real projects and Astrovate Space mentors.",
+        content: "Industry-designed space-tech programmes with real projects and Astrovate Space mentors.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -44,22 +45,25 @@ function ProgramsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-space">
-        <div className="starfield" />
+      <section className="hero-beam overflow-hidden">
         <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-16 sm:px-6 lg:pt-24">
           <SectionHeading
             eyebrow="Programs"
             title={
               <>
-                Career tracks built for <span className="text-gradient">India's space missions</span>
+                Programmes built for <span className="text-gradient">India's space missions</span>
               </>
             }
-            subtitle="Every track ends in a capstone and an internship pathway. Expand any card to see the full curriculum, projects, mentors and who can apply."
+            subtitle="Every programme ends in a capstone and an internship pathway with Astrovate Space and partner organisations."
           />
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
+        {programs.length === 0 ? (
+          <ProgramsComingSoon />
+        ) : (
+        <>
         <div className="sticky top-[92px] z-30 -mx-4 mb-10 flex flex-col gap-3 bg-background/85 px-4 py-4 backdrop-blur sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:rounded-2xl sm:border sm:border-border sm:px-5">
           <FilterGroup options={domains} value={domain} onChange={setDomain} />
           <FilterGroup options={levels} value={level} onChange={setLevel} />
@@ -84,6 +88,8 @@ function ProgramsPage() {
               />
             ))}
           </div>
+        )}
+        </>
         )}
       </section>
     </>

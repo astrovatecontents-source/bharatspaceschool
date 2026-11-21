@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { FloatingContact } from "@/components/site/FloatingContact";
+import { SiteBackdrop } from "@/components/site/SiteBackdrop";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -138,6 +139,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <SiteBackdrop />
       <Navbar />
       <main className="pb-20 sm:pb-0">
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

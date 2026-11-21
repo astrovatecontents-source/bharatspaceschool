@@ -42,6 +42,7 @@
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-deep: var(--deep);
+  --color-logo-tile: var(--logo-tile);
   --color-surface: var(--surface);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -72,13 +73,13 @@
 :root {
   --radius: 0.875rem;
 
-  --background: oklch(0.155 0.04 266);
+  --background: oklch(0.115 0.022 276);
   --foreground: oklch(0.97 0.008 250);
-  --deep: oklch(0.12 0.035 268);
-  --surface: oklch(0.195 0.045 265);
-  --card: oklch(0.205 0.046 265);
+  --deep: oklch(0.14 0.03 272);
+  --surface: oklch(0.18 0.035 268);
+  --card: oklch(0.19 0.04 268);
   --card-foreground: oklch(0.97 0.008 250);
-  --popover: oklch(0.205 0.046 265);
+  --popover: oklch(0.19 0.04 268);
   --popover-foreground: oklch(0.97 0.008 250);
 
   --primary: oklch(0.77 0.17 62);
@@ -93,12 +94,13 @@
   --muted: oklch(0.24 0.042 265);
   --muted-foreground: oklch(0.74 0.03 255);
 
+  --logo-tile: oklch(0.98 0.005 260);
   --success: oklch(0.72 0.17 152);
   --success-foreground: oklch(0.15 0.04 160);
   --destructive: oklch(0.68 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
 
-  --border: oklch(0.97 0.01 250 / 11%);
+  --border: oklch(0.75 0.1 265 / 16%);
   --input: oklch(0.97 0.01 250 / 16%);
   --ring: oklch(0.84 0.14 212);
 
@@ -123,7 +125,9 @@
   --gradient-space: radial-gradient(ellipse 80% 60% at 70% 0%, oklch(0.3 0.09 255 / 70%) 0%, transparent 60%),
     radial-gradient(ellipse 60% 50% at 0% 100%, oklch(0.35 0.12 50 / 25%) 0%, transparent 60%),
     var(--background);
-  --gradient-card: linear-gradient(160deg, oklch(0.24 0.05 265) 0%, oklch(0.19 0.045 266) 100%);
+  --gradient-card: linear-gradient(180deg, oklch(0.22 0.045 270 / 62%) 0%, oklch(0.15 0.03 272 / 88%) 100%);
+  --grid-line: oklch(0.7 0.13 265 / 5.5%);
+  --beam: oklch(0.55 0.21 265);
 
   --shadow-saffron: 0 12px 40px -12px color-mix(in oklab, var(--primary) 65%, transparent);
   --shadow-cyan: 0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent),
@@ -209,7 +213,7 @@
 }
 
 @utility glass {
-  background: color-mix(in oklab, var(--card) 70%, transparent);
+  background: linear-gradient(180deg, oklch(0.22 0.045 270 / 62%), oklch(0.15 0.03 272 / 88%));
   backdrop-filter: blur(14px);
   border: 1px solid var(--border);
 }
@@ -221,43 +225,73 @@
   background-size: 56px 56px;
 }
 
-/* Starfield: three layers of tiny radial dots, gently twinkling. */
-.starfield,
-.starfield::before,
-.starfield::after {
-  position: absolute;
+/* Site backdrop (Masai-style): fixed faint 80px grid, faded out toward the edges. */
+.site-grid {
+  position: fixed;
   inset: 0;
+  z-index: -2;
   pointer-events: none;
-}
-
-.starfield {
   background-image:
-    radial-gradient(1px 1px at 20px 30px, oklch(1 0 0 / 80%), transparent),
-    radial-gradient(1px 1px at 140px 80px, oklch(1 0 0 / 60%), transparent),
-    radial-gradient(1.5px 1.5px at 260px 160px, oklch(0.9 0.08 212 / 90%), transparent),
-    radial-gradient(1px 1px at 330px 40px, oklch(1 0 0 / 70%), transparent),
-    radial-gradient(1px 1px at 90px 210px, oklch(1 0 0 / 50%), transparent);
-  background-size: 360px 240px;
-  opacity: 0.7;
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(75% 70% at 50% 35%, black 20%, transparent 85%);
 }
 
-.starfield::before {
+/* Soft glow that follows the pointer */
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 620px;
+  height: 620px;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--beam) 8%, transparent),
+    color-mix(in oklab, var(--beam) 2.4%, transparent) 55%,
+    transparent
+  );
+  transition: opacity 0.4s ease;
+}
+
+/* Hero spotlight: a blurred conic beam from the top centre plus a radial glow. */
+.hero-beam {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-beam::before {
   content: "";
-  background-image:
-    radial-gradient(1.5px 1.5px at 60px 120px, oklch(1 0 0 / 85%), transparent),
-    radial-gradient(1px 1px at 200px 20px, oklch(0.9 0.1 70 / 90%), transparent),
-    radial-gradient(1px 1px at 380px 260px, oklch(1 0 0 / 70%), transparent);
-  background-size: 460px 320px;
-  animation: twinkle 5s ease-in-out infinite;
+  position: absolute;
+  inset: -126px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(
+    from 180deg at 50% -5%,
+    transparent 45%,
+    color-mix(in oklab, var(--beam) 26%, transparent) 49%,
+    color-mix(in oklab, var(--beam) 45%, oklch(0.75 0.12 265)) 50%,
+    color-mix(in oklab, var(--beam) 26%, transparent) 51%,
+    transparent 55%
+  );
+  filter: blur(18px);
+  mask-image: linear-gradient(black 10%, transparent 70%);
 }
 
-.starfield::after {
+.hero-beam::after {
   content: "";
-  background-image:
-    radial-gradient(2px 2px at 120px 60px, oklch(1 0 0 / 90%), transparent),
-    radial-gradient(1.5px 1.5px at 420px 340px, oklch(0.9 0.08 212), transparent);
-  background-size: 620px 420px;
-  animation: twinkle 8s ease-in-out infinite 2s;
+  position: absolute;
+  top: -240px;
+  left: 50%;
+  z-index: -1;
+  width: 1100px;
+  height: 620px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--beam) 20%, transparent), transparent);
 }
 
 /* Rocket trajectory path drawing */

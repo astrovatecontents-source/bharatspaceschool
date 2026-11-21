@@ -35,7 +35,7 @@ export const educationSchema = z.object({
 });
 
 export const trackSchema = z.object({
-  track: z.string().min(1, "Choose a track to continue"),
+  track: z.string().min(1, "Choose a programme to continue"),
   batch: z.enum(["weekday-evening", "weekend"], {
     errorMap: () => ({ message: "Choose a batch timing" }),
   }),
