@@ -1,20 +1,22 @@
 import { Link } from "@tanstack/react-router";
+import logoAsset from "@/assets/brand/bharat-space-school-logo.png.asset.json";
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link to="/" className="group flex items-center gap-2.5" aria-label="Bharat Space School home">
-      <span className="relative grid size-9 place-items-center rounded-full border border-accent/40 bg-deep">
-        <span className="absolute inset-1 rounded-full border border-dashed border-primary/50 animate-orbit" />
-        <span className="size-2.5 rounded-full bg-saffron shadow-saffron" />
-      </span>
+    <Link to="/" className="group flex items-center gap-3" aria-label="Bharat Space School home">
+      <img
+        src={logoAsset.url}
+        alt="Bharat Space School"
+        width={1322}
+        height={473}
+        className="h-10 w-auto sm:h-12"
+      />
       {!compact && (
-        <span className="leading-none">
-          <span className="block font-display text-[15px] font-bold tracking-tight">
-            Bharat<span className="text-primary"> Space</span> School
-          </span>
-          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+        <span className="hidden border-l border-border pl-3 leading-tight lg:block">
+          <span className="block font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
             by Astrovate Space
           </span>
+          <span className="mt-1 block text-[11px] text-muted-foreground">Internship &amp; Talent Dev.</span>
         </span>
       )}
     </Link>

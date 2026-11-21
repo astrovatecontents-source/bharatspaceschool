@@ -13,7 +13,7 @@ import riyaPhoto from "@/assets/learner-riya.jpg";
 import karthikPhoto from "@/assets/learner-karthik.jpg";
 import tanviPhoto from "@/assets/learner-tanvi.jpg";
 
-export const WHATSAPP_NUMBER = "919876543210";
+export const WHATSAPP_LINK = "https://chat.whatsapp.com/HeTX4ovgntt9nWVGzsN2RK";
 export const SCHOLARSHIP_TEST_DATE = "Sunday, 13 December 2026";
 export const NEXT_COHORT = "January 2027";
 

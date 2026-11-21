@@ -73,7 +73,7 @@
 :root {
   --radius: 0.875rem;
 
-  --background: oklch(0.115 0.022 276);
+  --background: rgb(5 6 15);
   --foreground: oklch(0.97 0.008 250);
   --deep: oklch(0.14 0.03 272);
   --surface: oklch(0.18 0.035 268);
@@ -126,8 +126,8 @@
     radial-gradient(ellipse 60% 50% at 0% 100%, oklch(0.35 0.12 50 / 25%) 0%, transparent 60%),
     var(--background);
   --gradient-card: linear-gradient(180deg, oklch(0.22 0.045 270 / 62%) 0%, oklch(0.15 0.03 272 / 88%) 100%);
-  --grid-line: oklch(0.7 0.13 265 / 5.5%);
-  --beam: oklch(0.55 0.21 265);
+  --grid-line: rgb(110 150 255 / 5.5%);
+  --beam: rgb(47 98 255);
 
   --shadow-saffron: 0 12px 40px -12px color-mix(in oklab, var(--primary) 65%, transparent);
   --shadow-cyan: 0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent),
@@ -270,11 +270,11 @@
   z-index: -1;
   pointer-events: none;
   background: conic-gradient(
-    from 180deg at 50% -5%,
+    at 50% -5%,
     transparent 45%,
-    color-mix(in oklab, var(--beam) 26%, transparent) 49%,
-    color-mix(in oklab, var(--beam) 45%, oklch(0.75 0.12 265)) 50%,
-    color-mix(in oklab, var(--beam) 26%, transparent) 51%,
+    rgb(47 98 255 / 26%) 49%,
+    rgb(90 140 255 / 45%) 50%,
+    rgb(47 98 255 / 26%) 51%,
     transparent 55%
   );
   filter: blur(18px);
@@ -291,7 +291,7 @@
   height: 620px;
   transform: translateX(-50%);
   pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--beam) 20%, transparent), transparent);
+  background: radial-gradient(closest-side, rgb(47 98 255 / 20%), transparent);
 }
 
 /* Rocket trajectory path drawing */

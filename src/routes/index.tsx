@@ -13,7 +13,7 @@ import { RocketTrajectory } from "@/components/site/RocketTrajectory";
 import { StatCounter } from "@/components/site/StatCounter";
 import { PartnerMarquee } from "@/components/site/PartnerMarquee";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { faqs, stats, steps, testimonials, SCHOLARSHIP_TEST_DATE } from "@/data/site";
+import { faqs, stats, steps, testimonials, SCHOLARSHIP_TEST_DATE, WHATSAPP_LINK } from "@/data/site";
 import { ProgramsComingSoon } from "@/components/site/ProgramsComingSoon";
 import heroImg from "@/assets/hero-student.jpg";
 
@@ -267,7 +267,11 @@ function Faq() {
           title="Questions before lift-off?"
           subtitle={
             <>
-              Can't find your answer? Message us on WhatsApp or write to{" "}
+              Can't find your answer? Message us on{" "}
+              <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4">
+                WhatsApp
+              </a>{" "}
+              or write to{" "}
               <span className="text-foreground">admissions@bharatspaceschool.in</span>.
             </>
           }

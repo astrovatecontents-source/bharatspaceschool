@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { WHATSAPP_NUMBER } from "@/data/site";
+import { WHATSAPP_LINK } from "@/data/site";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -13,20 +13,19 @@ function WhatsAppIcon({ className }: { className?: string }) {
 export function FloatingContact() {
   const { pathname } = useLocation();
   const onApply = pathname.startsWith("/apply");
-  const message = encodeURIComponent("Hi Bharat Space School! I'd like to know more about your programs.");
 
   return (
     <>
       <a
-        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`}
+        href={WHATSAPP_LINK}
         target="_blank"
         rel="noreferrer"
-        aria-label="Chat with us on WhatsApp"
+        aria-label="Join our WhatsApp community"
         className="group fixed bottom-24 right-4 z-50 flex items-center gap-2 rounded-full bg-success p-3.5 text-success-foreground shadow-card animate-pulse-ring sm:bottom-6 sm:right-6"
       >
         <WhatsAppIcon className="size-6" />
         <span className="hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-300 group-hover:max-w-40 sm:inline">
-          Chat with us
+          Join on WhatsApp
         </span>
       </a>
 
