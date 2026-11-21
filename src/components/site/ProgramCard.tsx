@@ -54,8 +54,11 @@ export function ProgramCard({ program: p }: { program: Program }) {
         </p>
         <p className="mt-1 text-xs text-muted-foreground">Organised by {p.organiser}</p>
 
-        <div className="mt-auto pt-6">
-          <Button asChild variant="hero" size="pill" className="w-full">
+        <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
+          <Button asChild variant="glass" size="pill" className="w-full sm:flex-1">
+            <Link to="/bssti">Learn More</Link>
+          </Button>
+          <Button asChild variant="hero" size="pill" className="w-full sm:flex-1">
             <Link to="/apply" search={{ track: p.id }}>
               Apply for {p.abbreviation} <ArrowRight />
             </Link>

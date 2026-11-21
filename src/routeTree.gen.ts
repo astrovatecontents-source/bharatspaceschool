@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApplyRouteImport } from './routes/apply'
+import { Route as BsstiRouteImport } from './routes/bssti'
 import { Route as OutcomesRouteImport } from './routes/outcomes'
 import { Route as ProgramsRouteImport } from './routes/programs'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const ApplyRoute = ApplyRouteImport.update({
   id: '/apply',
   path: '/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BsstiRoute = BsstiRouteImport.update({
+  id: '/bssti',
+  path: '/bssti',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OutcomesRoute = OutcomesRouteImport.update({
@@ -38,12 +44,14 @@ const ProgramsRoute = ProgramsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/apply': typeof ApplyRoute
+  '/bssti': typeof BsstiRoute
   '/outcomes': typeof OutcomesRoute
   '/programs': typeof ProgramsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/apply': typeof ApplyRoute
+  '/bssti': typeof BsstiRoute
   '/outcomes': typeof OutcomesRoute
   '/programs': typeof ProgramsRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/apply': typeof ApplyRoute
+  '/bssti': typeof BsstiRoute
   '/outcomes': typeof OutcomesRoute
   '/programs': typeof ProgramsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/apply' | '/outcomes' | '/programs'
+  fullPaths: '/' | '/apply' | '/bssti' | '/outcomes' | '/programs'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/apply' | '/outcomes' | '/programs'
-  id: '__root__' | '/' | '/apply' | '/outcomes' | '/programs'
+  to: '/' | '/apply' | '/bssti' | '/outcomes' | '/programs'
+  id: '__root__' | '/' | '/apply' | '/bssti' | '/outcomes' | '/programs'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApplyRoute: typeof ApplyRoute
+  BsstiRoute: typeof BsstiRoute
   OutcomesRoute: typeof OutcomesRoute
   ProgramsRoute: typeof ProgramsRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/apply'
       fullPath: '/apply'
       preLoaderRoute: typeof ApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bssti': {
+      id: '/bssti'
+      path: '/bssti'
+      fullPath: '/bssti'
+      preLoaderRoute: typeof BsstiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/outcomes': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApplyRoute: ApplyRoute,
+  BsstiRoute: BsstiRoute,
   OutcomesRoute: OutcomesRoute,
   ProgramsRoute: ProgramsRoute,
 }
