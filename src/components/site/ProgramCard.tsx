@@ -1,133 +1,66 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, ChevronDown, Clock, FolderKanban, GraduationCap, Layers, Users, Wallet } from "lucide-react";
+import { ArrowRight, CalendarDays, Monitor, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Program } from "@/data/site";
-import { cn } from "@/lib/utils";
 
-export function ProgramCard({
-  program: p,
-  expanded,
-  onToggle,
-}: {
-  program: Program;
-  expanded: boolean;
-  onToggle: () => void;
-}) {
+/** Masai-style programme card: campus photos with collaborator logos, then title, duration, mode and batch. */
+export function ProgramCard({ program: p }: { program: Program }) {
+  const collabNames = p.collaborators.map((c) => c.shortName).join(" & ");
   return (
-    <article
-      className={cn(
-        "group flex flex-col rounded-3xl border bg-card-gradient p-6 transition-all sm:p-7",
-        expanded ? "border-accent/50 shadow-cyan" : "border-border hover:border-accent/30",
-      )}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent/10 text-accent">
-          <p.icon className="size-7" />
+    <article className="group flex flex-col rounded-[2rem] border border-border bg-card-gradient p-4 shadow-card transition-all hover:border-accent/40 sm:p-5">
+      <div className="relative overflow-hidden rounded-3xl">
+        <div className="grid aspect-[16/8] grid-cols-2">
+          {p.collaborators.map((c) => (
+            <img
+              key={c.name}
+              src={c.campus}
+              alt={`${c.shortName} campus`}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          ))}
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+        <span className="absolute left-3 top-3 rounded-full bg-saffron px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-foreground">
+          {p.abbreviation}
         </span>
-        <div className="flex flex-wrap justify-end gap-2">
-          <span className="rounded-full border border-border px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-            {p.domain}
+        <div className="absolute bottom-3 right-3 flex gap-2">
+          {p.collaborators.map((c) => (
+            <span
+              key={c.name}
+              className="grid size-16 place-items-center rounded-2xl bg-logo-tile p-2 shadow-card sm:size-20"
+            >
+              <img src={c.logo} alt={`${c.shortName} logo`} className="max-h-full max-w-full object-contain" />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col px-2 pb-2 pt-6 text-center">
+        <p className="text-sm font-semibold text-primary">In educational collaboration with {collabNames}</p>
+        <h3 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">{p.title}</h3>
+        <p className="mt-3 text-muted-foreground">{p.tagline}</p>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm">
+          <span className="flex items-center gap-2">
+            <Timer className="size-5 text-accent" /> {p.duration}
           </span>
-          <span
-            className={cn(
-              "rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-wider",
-              p.level === "Beginner" ? "bg-success/15 text-success" : "bg-primary/15 text-primary",
-            )}
-          >
-            {p.level}
+          <span className="flex items-center gap-2">
+            <Monitor className="size-5 text-accent" /> {p.mode}
           </span>
         </div>
-      </div>
+        <p className="mt-4 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+          <CalendarDays className="size-4" /> Batch: <span className="font-semibold text-foreground">{p.batch}</span>
+        </p>
+        <p className="mt-1 text-xs text-muted-foreground">Organised by {p.organiser}</p>
 
-      <h3 className="mt-6 text-xl font-bold leading-snug sm:text-2xl">{p.title}</h3>
-      <p className="mt-3 text-muted-foreground">{p.tagline}</p>
-
-      <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
-        <div className="flex items-center gap-2 rounded-xl bg-background/50 px-3 py-2.5">
-          <Clock className="size-4 text-primary" /> {p.duration}
+        <div className="mt-auto pt-6">
+          <Button asChild variant="hero" size="pill" className="w-full">
+            <Link to="/apply" search={{ track: p.id }}>
+              Apply for {p.abbreviation} <ArrowRight />
+            </Link>
+          </Button>
         </div>
-        <div className="flex items-center gap-2 rounded-xl bg-background/50 px-3 py-2.5">
-          <Layers className="size-4 text-primary" /> {p.modules.length} modules
-        </div>
-      </div>
-
-      <div
-        className={cn(
-          "grid transition-all duration-500 ease-out",
-          expanded ? "mt-6 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-        )}
-      >
-        <div className="overflow-hidden">
-          <div className="space-y-6 border-t border-border pt-6">
-            <div className="flex items-start gap-3 rounded-2xl border border-success/30 bg-success/10 p-4">
-              <BadgeCheck className="mt-0.5 size-5 shrink-0 text-success" />
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-success">Eligibility</p>
-                <p className="mt-1 text-sm">{p.eligibility}</p>
-              </div>
-            </div>
-
-            <div>
-              <p className="flex items-center gap-2 font-semibold">
-                <GraduationCap className="size-4 text-accent" /> Curriculum modules
-              </p>
-              <ol className="mt-3 space-y-2">
-                {p.modules.map((m, i) => (
-                  <li key={m} className="flex gap-3 text-sm text-muted-foreground">
-                    <span className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
-                    {m}
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div>
-              <p className="flex items-center gap-2 font-semibold">
-                <FolderKanban className="size-4 text-accent" /> Projects you'll build
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {p.projects.map((pr) => (
-                  <span key={pr} className="rounded-full bg-secondary px-3 py-1.5 text-xs">
-                    {pr}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="flex items-center gap-2 font-semibold">
-                <Users className="size-4 text-accent" /> Mentors
-              </p>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                {p.mentors.map((m) => (
-                  <div key={m.name} className="rounded-xl bg-background/50 p-3">
-                    <p className="text-sm font-semibold">{m.name}</p>
-                    <p className="text-xs text-muted-foreground">{m.role}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              <span>{p.format}</span>
-              <span className="flex items-center gap-1.5 text-primary">
-                <Wallet className="size-4" /> {p.stipend}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
-        <Button variant="glass" size="pill" onClick={onToggle} aria-expanded={expanded} className="flex-1">
-          {expanded ? "Show less" : "View curriculum & details"}
-          <ChevronDown className={cn("transition-transform", expanded && "rotate-180")} />
-        </Button>
-        <Button asChild variant="hero" size="pill">
-          <Link to="/apply" search={{ track: p.id }}>
-            Apply <ArrowRight />
-          </Link>
-        </Button>
       </div>
     </article>
   );

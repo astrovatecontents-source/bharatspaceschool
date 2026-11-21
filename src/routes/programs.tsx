@@ -1,10 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { ProgramCard } from "@/components/site/ProgramCard";
 import { ProgramsComingSoon } from "@/components/site/ProgramsComingSoon";
-import { programs, type Domain, type Level } from "@/data/site";
-import { cn } from "@/lib/utils";
+import { programs } from "@/data/site";
 
 export const Route = createFileRoute("/programs")({
   head: () => ({
@@ -13,12 +11,12 @@ export const Route = createFileRoute("/programs")({
       {
         name: "description",
         content:
-          "Bharat Space School's space-tech programmes, with capstone projects and internship pathways at Astrovate Space. Programme details announced soon.",
+          "Bharat Space Science & Technology Internship (BSSTI) — a 3-month online internship in educational collaboration with IIT Hyderabad and IIST Thiruvananthapuram.",
       },
-      { property: "og:title", content: "Programs | Bharat Space School" },
+      { property: "og:title", content: "Programmes | Bharat Space School" },
       {
         property: "og:description",
-        content: "Industry-designed space-tech programmes with real projects and Astrovate Space mentors.",
+        content: "BSSTI 2027 – Batch 01: Building India's Next Generation of Space Innovators.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -27,34 +25,19 @@ export const Route = createFileRoute("/programs")({
   component: ProgramsPage,
 });
 
-const domains: ("All" | Domain)[] = ["All", "Engineering", "Data & AI", "Operations"];
-const levels: ("Any level" | Level)[] = ["Any level", "Beginner", "Intermediate"];
-
 function ProgramsPage() {
-  const [domain, setDomain] = useState<(typeof domains)[number]>("All");
-  const [level, setLevel] = useState<(typeof levels)[number]>("Any level");
-  const [expanded, setExpanded] = useState<string | null>(null);
-
-  const filtered = useMemo(
-    () =>
-      programs.filter(
-        (p) => (domain === "All" || p.domain === domain) && (level === "Any level" || p.level === level),
-      ),
-    [domain, level],
-  );
-
   return (
     <>
       <section className="hero-beam overflow-hidden">
         <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-16 sm:px-6 lg:pt-24">
           <SectionHeading
-            eyebrow="Programs"
+            eyebrow="Programmes"
             title={
               <>
                 Programmes built for <span className="text-gradient">India's space missions</span>
               </>
             }
-            subtitle="Every programme ends in a capstone and an internship pathway with Astrovate Space and partner organisations."
+            subtitle="Learn with Bharat Space School in educational collaboration with leading Indian institutes."
           />
         </div>
       </section>
@@ -63,65 +46,13 @@ function ProgramsPage() {
         {programs.length === 0 ? (
           <ProgramsComingSoon />
         ) : (
-        <>
-        <div className="sticky top-[92px] z-30 -mx-4 mb-10 flex flex-col gap-3 bg-background/85 px-4 py-4 backdrop-blur sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:rounded-2xl sm:border sm:border-border sm:px-5">
-          <FilterGroup options={domains} value={domain} onChange={setDomain} />
-          <FilterGroup options={levels} value={level} onChange={setLevel} />
-        </div>
-
-        <p className="mb-6 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-          {filtered.length} {filtered.length === 1 ? "track" : "tracks"} found
-        </p>
-
-        {filtered.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-border p-12 text-center text-muted-foreground">
-            No tracks match these filters yet. Try another combination.
-          </div>
-        ) : (
-          <div className="grid items-start gap-6 md:grid-cols-2">
-            {filtered.map((p) => (
-              <ProgramCard
-                key={p.id}
-                program={p}
-                expanded={expanded === p.id}
-                onToggle={() => setExpanded((e) => (e === p.id ? null : p.id))}
-              />
+          <div className="mx-auto grid max-w-5xl items-stretch justify-center gap-8 md:grid-cols-[repeat(auto-fit,minmax(320px,520px))]">
+            {programs.map((p) => (
+              <ProgramCard key={p.id} program={p} />
             ))}
           </div>
         )}
-        </>
-        )}
       </section>
     </>
-  );
-}
-
-function FilterGroup<T extends string>({
-  options,
-  value,
-  onChange,
-}: {
-  options: readonly T[];
-  value: T;
-  onChange: (v: T) => void;
-}) {
-  return (
-    <div className="flex gap-2 overflow-x-auto pb-1 sm:pb-0">
-      {options.map((o) => (
-        <button
-          key={o}
-          onClick={() => onChange(o)}
-          aria-pressed={value === o}
-          className={cn(
-            "shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-all",
-            value === o
-              ? "border-primary bg-primary text-primary-foreground"
-              : "border-border text-muted-foreground hover:border-accent/40 hover:text-foreground",
-          )}
-        >
-          {o}
-        </button>
-      ))}
-    </div>
   );
 }

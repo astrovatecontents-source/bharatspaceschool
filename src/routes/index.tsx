@@ -13,7 +13,8 @@ import { RocketTrajectory } from "@/components/site/RocketTrajectory";
 import { StatCounter } from "@/components/site/StatCounter";
 import { PartnerMarquee } from "@/components/site/PartnerMarquee";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { faqs, stats, steps, testimonials, SCHOLARSHIP_TEST_DATE, WHATSAPP_LINK } from "@/data/site";
+import { CONTACT, faqs, programs, stats, steps, testimonials, SCHOLARSHIP_TEST_DATE, WHATSAPP_LINK } from "@/data/site";
+import { ProgramCard } from "@/components/site/ProgramCard";
 import { ProgramsComingSoon } from "@/components/site/ProgramsComingSoon";
 import heroImg from "@/assets/hero-student.jpg";
 
@@ -156,13 +157,13 @@ function ProgramsPreview() {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
           align="left"
-          eyebrow="Career tracks"
+          eyebrow="Programmes"
           title={
             <>
               Pick your orbit. <span className="text-primary">Get mission-ready.</span>
             </>
           }
-          subtitle="Industry-designed programmes built around the roles India's space startups and agencies are hiring for. Full details are coming soon."
+          subtitle="Our flagship internship, in educational collaboration with IIT Hyderabad and IIST Thiruvananthapuram."
         />
         <Button asChild variant="glass" size="pill">
           <Link to="/programs">
@@ -171,7 +172,15 @@ function ProgramsPreview() {
         </Button>
       </div>
       <div className="mt-12">
-        <ProgramsComingSoon />
+        {programs.length === 0 ? (
+          <ProgramsComingSoon />
+        ) : (
+          <div className="grid justify-center gap-8 md:grid-cols-[repeat(auto-fit,minmax(320px,520px))]">
+            {programs.map((p) => (
+              <ProgramCard key={p.id} program={p} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -272,7 +281,10 @@ function Faq() {
                 WhatsApp
               </a>{" "}
               or write to{" "}
-              <span className="text-foreground">admissions@bharatspaceschool.in</span>.
+              <a href={`mailto:${CONTACT.email}`} className="text-foreground underline underline-offset-4">
+                {CONTACT.email.split("@")[0]}@<wbr />{CONTACT.email.split("@")[1]}
+              </a>
+              .
             </>
           }
         />

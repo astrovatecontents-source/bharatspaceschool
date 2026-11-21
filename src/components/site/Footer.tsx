@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone, Linkedin, Instagram, Youtube, Twitter } from "lucide-react";
 import { Logo } from "./Logo";
+import { CONTACT, programs } from "@/data/site";
 
 export function Footer() {
   return (
@@ -30,7 +31,13 @@ export function Footer() {
           <div>
             <h4 className="eyebrow mb-4">Programs</h4>
             <ul className="space-y-2.5 text-sm">
-              <li className="text-muted-foreground">Announcing soon</li>
+              {programs.map((p) => (
+                <li key={p.id}>
+                  <Link to="/apply" search={{ track: p.id }} className="text-muted-foreground hover:text-foreground">
+                    {p.abbreviation} — {p.duration}, {p.mode}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link to="/programs" className="text-muted-foreground hover:text-foreground">
                   View programmes page
@@ -53,8 +60,22 @@ export function Footer() {
             <h4 className="eyebrow mb-4">Contact</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-primary" />Astrovate Space Campus, Electronic City Phase 1, Bengaluru 560100</li>
-              <li className="flex gap-3"><Phone className="mt-0.5 size-4 shrink-0 text-primary" />+91 98765 43210</li>
-              <li className="flex gap-3"><Mail className="mt-0.5 size-4 shrink-0 text-primary" />admissions@bharatspaceschool.in</li>
+              <li className="flex gap-3">
+                <Phone className="mt-0.5 size-4 shrink-0 text-primary" />
+                <span className="flex flex-col gap-1">
+                  {CONTACT.phones.map((p) => (
+                    <a key={p.tel} href={`tel:${p.tel}`} className="hover:text-foreground">
+                      {p.display}
+                    </a>
+                  ))}
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <Mail className="mt-0.5 size-4 shrink-0 text-primary" />
+                <a href={`mailto:${CONTACT.email}`} className="hover:text-foreground">
+                  {CONTACT.email.split("@")[0]}@<wbr />{CONTACT.email.split("@")[1]}
+                </a>
+              </li>
             </ul>
           </div>
         </div>

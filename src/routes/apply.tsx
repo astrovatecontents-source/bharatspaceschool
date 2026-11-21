@@ -83,7 +83,7 @@ function ApplyPage() {
       institution: "",
       stream: "",
       motivation: "",
-      track: validTrack ?? (programs.length === 0 ? TBA_TRACK : ""),
+      track: validTrack ?? (programs.length === 0 ? TBA_TRACK : programs.length === 1 ? (programs[0]?.id ?? "") : ""),
     },
   });
   const {
@@ -285,12 +285,12 @@ function ApplyPage() {
                               active ? "bg-saffron text-primary-foreground" : "bg-accent/10 text-accent",
                             )}
                           >
-                            <p.icon className="size-5" />
+                            <Rocket className="size-5" />
                           </span>
                           <span>
                             <span className="block text-sm font-semibold leading-snug">{p.title}</span>
                             <span className="mt-1 block font-mono text-[11px] text-muted-foreground">
-                              {p.duration} · {p.level}
+                              {p.abbreviation} · {p.duration} · {p.mode}
                             </span>
                           </span>
                         </button>

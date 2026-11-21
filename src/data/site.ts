@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react";
 import skyrootLogo from "@/assets/partners/skyroot-aerospace.png.asset.json";
 import agnikulLogo from "@/assets/partners/agnikul-cosmos.png.asset.json";
 import blueOriginLogo from "@/assets/partners/blue-origin.png.asset.json";
@@ -12,32 +11,63 @@ import faizanPhoto from "@/assets/learner-faizan.jpg";
 import riyaPhoto from "@/assets/learner-riya.jpg";
 import karthikPhoto from "@/assets/learner-karthik.jpg";
 import tanviPhoto from "@/assets/learner-tanvi.jpg";
+import iithLogo from "@/assets/collab/iit-hyderabad-logo.png.asset.json";
+import iistLogo from "@/assets/collab/iist-logo.png.asset.json";
+import iithCampus from "@/assets/collab/iit-hyderabad-campus.jpg.asset.json";
+import iistCampus from "@/assets/collab/iist-campus.jpg.asset.json";
 
 export const WHATSAPP_LINK = "https://chat.whatsapp.com/HeTX4ovgntt9nWVGzsN2RK";
+export const CONTACT = {
+  phones: [
+    { display: "076080 14215", tel: "+917608014215" },
+    { display: "063728 22927", tel: "+916372822927" },
+  ],
+  email: "admissionbharatspaceschool@gmail.com",
+};
 export const SCHOLARSHIP_TEST_DATE = "Sunday, 13 December 2026";
 export const NEXT_COHORT = "January 2027";
 
-export type Domain = "Engineering" | "Data & AI" | "Operations";
-export type Level = "Beginner" | "Intermediate";
+export interface Collaborator {
+  name: string;
+  shortName: string;
+  logo: string;
+  campus: string;
+}
 
 export interface Program {
   id: string;
   title: string;
-  tagline: string;
-  icon: LucideIcon;
-  domain: Domain;
-  level: Level;
+  abbreviation: string;
+  organiser: string;
+  batch: string;
   duration: string;
-  format: string;
-  eligibility: string;
-  stipend: string;
-  modules: string[];
-  projects: string[];
-  mentors: { name: string; role: string }[];
+  mode: string;
+  tagline: string;
+  collaborators: Collaborator[];
 }
 
-// Programmes are supplied by the Bharat Space School team. Do not add placeholder programmes here.
-export const programs: Program[] = [];
+// Programmes are supplied by the Bharat Space School team. Never add placeholder programmes here.
+export const programs: Program[] = [
+  {
+    id: "bssti",
+    title: "Bharat Space Science & Technology Internship",
+    abbreviation: "BSSTI",
+    organiser: "Bharat Space School",
+    batch: "BSSTI 2027 – Batch 01",
+    duration: "3 Months",
+    mode: "Online",
+    tagline: "Building India's Next Generation of Space Innovators",
+    collaborators: [
+      { name: "IIT Hyderabad", shortName: "IIT Hyderabad", logo: iithLogo.url, campus: iithCampus.url },
+      {
+        name: "Indian Institute of Space Science and Technology (IIST), Thiruvananthapuram",
+        shortName: "IIST Thiruvananthapuram",
+        logo: iistLogo.url,
+        campus: iistCampus.url,
+      },
+    ],
+  },
+];
 
 export const stats = [
   { value: 4800, suffix: "+", label: "Learners trained" },
