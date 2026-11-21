@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All marketing content (programs, stats, partners, testimonials, FAQs, alumni, key dates) lives in `src/data/site.ts`; pages read from it so copy changes happen in one place.
+- Apply form validation lives in `src/lib/application-schema.ts` (zod, one schema per step) with tests beside it; keep UI and rules separate so rules stay testable.
+- Shared site chrome (navbar, footer, floating WhatsApp/Apply buttons) is rendered once in `src/routes/__root.tsx`.
