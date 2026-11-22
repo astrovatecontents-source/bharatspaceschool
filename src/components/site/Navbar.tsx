@@ -30,9 +30,9 @@ export function Navbar() {
       )}
     >
       <div className="bg-saffron py-1.5 text-center font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-primary-foreground">
-        Scholarship test 13 Dec<span className="hidden sm:inline"> 2026 · Up to 100% fee waiver</span> ·{" "}
-        <Link to="/apply" search={{}} className="underline underline-offset-2">
-          Book your slot
+        BSSTI 2027<span className="hidden sm:inline"> · Registration opens 8 Dec 2026</span> ·{" "}
+        <Link to="/bssti" className="underline underline-offset-2">
+          Learn more
         </Link>
       </div>
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">

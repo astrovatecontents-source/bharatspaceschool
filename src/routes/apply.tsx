@@ -28,7 +28,7 @@ import {
   stepFields,
   type ApplicationValues,
 } from "@/lib/application-schema";
-import { programs, SCHOLARSHIP_TEST_DATE, NEXT_COHORT } from "@/data/site";
+import { programs, NEXT_COHORT, REGISTRATION_OPENS, CLASSES_START, REGISTRATION_FEE } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/apply")({
@@ -36,16 +36,16 @@ export const Route = createFileRoute("/apply")({
     typeof search["track"] === "string" ? { track: search["track"] } : {},
   head: () => ({
     meta: [
-      { title: "Apply — January 2027 Cohort | Bharat Space School" },
+      { title: "Apply for BSSTI 2027 – Batch 01 | Bharat Space School" },
       {
         name: "description",
         content:
-          "Apply to Bharat Space School in 10 minutes. Free scholarship test on 13 December 2026 with up to 100% fee waiver.",
+          "Apply for the Bharat Space Science & Technology Internship (BSSTI) 2027. Registration opens 8 December 2026; classes start 1 February 2027.",
       },
       { property: "og:title", content: "Apply to Bharat Space School" },
       {
         property: "og:description",
-        content: "Start your space-tech career. Free to apply, free scholarship test, limited seats.",
+        content: "3-month online internship by Bharat Space School. One-time registration fee ₹1,499. Limited seats.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -134,8 +134,7 @@ function ApplyPage() {
             Your launch sequence <span className="text-gradient">starts here</span>
           </h1>
           <p className="mt-4 text-muted-foreground">
-            Takes about 10 minutes. Free to apply. Your details help us match you to the right track and
-            scholarship slot.
+            Takes about 10 minutes. Your details help us place you in the right academic pathway.
           </p>
           <ol className="mt-8 hidden space-y-3 lg:block">
             {STEPS.map((s, i) => (
@@ -164,9 +163,11 @@ function ApplyPage() {
           </ol>
           <div className="mt-6 hidden rounded-2xl border border-accent/30 bg-accent/5 p-4 text-sm lg:block">
             <p className="flex items-center gap-2 font-semibold text-accent">
-              <CalendarDays className="size-4" /> Scholarship test
+              <CalendarDays className="size-4" /> Key dates
             </p>
-            <p className="mt-1 text-muted-foreground">{SCHOLARSHIP_TEST_DATE} · Online · 90 minutes</p>
+            <p className="mt-1 text-muted-foreground">Registration opens {REGISTRATION_OPENS}</p>
+            <p className="text-muted-foreground">Classes start {CLASSES_START} · Online</p>
+            <p className="text-muted-foreground">One-time registration fee {REGISTRATION_FEE}</p>
           </div>
         </aside>
 
@@ -259,8 +260,7 @@ function ApplyPage() {
                       <Rocket className="mt-0.5 size-5 shrink-0 text-accent" />
                       <p className="text-sm text-muted-foreground">
                         <span className="font-semibold text-foreground">Programmes are being announced soon.</span>{" "}
-                        Submit your application now and we'll share the programme list with you to choose from
-                        before the scholarship test.
+                        Submit your application now and we'll share the programme list with you.
                       </p>
                     </div>
                   )}
@@ -370,7 +370,7 @@ function ApplyPage() {
                           className="mt-0.5"
                         />
                         I agree to be contacted by Bharat Space School (Astrovate Space) on email, phone and
-                        WhatsApp about my application and the scholarship test.
+                        WhatsApp about my application and the BSSTI programme.
                       </label>
                     )}
                   />
@@ -441,15 +441,15 @@ function ErrorText({ message }: { message?: string | undefined }) {
 function SuccessScreen({ id, name, email, track }: { id: string; name: string; email: string; track: string }) {
   const nextSteps = [
     { icon: Mail, title: "Check your inbox", text: `We've sent a confirmation to ${email}. Add us to your contacts so you don't miss updates.` },
-    { icon: ClipboardCheck, title: "Book your test slot", text: "Within 24 hours you'll get a link to choose your scholarship test slot and a free practice paper." },
-    { icon: CalendarDays, title: "Take the scholarship test", text: `${SCHOLARSHIP_TEST_DATE} · Online · 90 minutes · Aptitude, maths & logical reasoning.` },
-    { icon: Rocket, title: "Get your offer", text: `Results within 5 days, with your scholarship and a counselling call before the ${NEXT_COHORT} cohort starts.` },
+    { icon: ClipboardCheck, title: "Complete registration", text: `When registration opens on ${REGISTRATION_OPENS}, we'll share the link to pay the one-time ${REGISTRATION_FEE} fee, along with the refund and cancellation policy.` },
+    { icon: CheckCircle2, title: "Verification", text: "The programme team verifies your details and confirms your seat and academic pathway." },
+    { icon: Rocket, title: "Classes begin", text: `${NEXT_COHORT} starts on ${CLASSES_START} · Online · 3 months.` },
   ];
   const calendarUrl =
     "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
-    encodeURIComponent("Bharat Space School — Scholarship Test") +
-    "&dates=20261213T043000Z/20261213T060000Z&details=" +
-    encodeURIComponent("Online scholarship test. Your slot link will arrive by email.");
+    encodeURIComponent("BSSTI 2027 – Classes begin") +
+    "&dates=20270201/20270202&details=" +
+    encodeURIComponent("Bharat Space Science & Technology Internship, Batch 01. Online. Session timings will be shared by email.");
 
   return (
     <section className="hero-beam overflow-hidden">
@@ -468,9 +468,9 @@ function SuccessScreen({ id, name, email, track }: { id: string; name: string; e
 
         <div className="mt-10 rounded-3xl border border-primary/40 bg-primary/10 p-6 text-left sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Scholarship test date</p>
-            <p className="mt-2 font-display text-2xl font-bold">{SCHOLARSHIP_TEST_DATE}</p>
-            <p className="mt-1 text-sm text-muted-foreground">Online · 10:00 AM – 11:30 AM IST</p>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Classes begin</p>
+            <p className="mt-2 font-display text-2xl font-bold">{CLASSES_START}</p>
+            <p className="mt-1 text-sm text-muted-foreground">Online · Registration opens {REGISTRATION_OPENS}</p>
           </div>
           <Button asChild variant="hero" size="pill" className="mt-5 sm:mt-0">
             <a href={calendarUrl} target="_blank" rel="noreferrer">

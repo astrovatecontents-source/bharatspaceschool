@@ -13,7 +13,7 @@ export function ProgramsComingSoon() {
         Our programmes are being announced soon
       </h3>
       <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-        Apply now to reserve your seat for the scholarship test. We'll share the full programme details,
+        Apply now to reserve your seat. We'll share the full programme details,
         curriculum and mentors with you as soon as they're announced.
       </p>
       <div className="mt-8 flex justify-center">

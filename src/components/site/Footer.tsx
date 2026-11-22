@@ -52,7 +52,7 @@ export function Footer() {
               <li><Link to="/" className="text-muted-foreground hover:text-foreground">Home</Link></li>
               <li><Link to="/outcomes" className="text-muted-foreground hover:text-foreground">Outcomes & Internships</Link></li>
               <li><Link to="/apply" search={{}} className="text-muted-foreground hover:text-foreground">Apply</Link></li>
-              <li><Link to="/apply" search={{}} className="text-muted-foreground hover:text-foreground">Scholarship Test</Link></li>
+              <li><Link to="/bssti" className="text-muted-foreground hover:text-foreground">BSSTI Internship</Link></li>
             </ul>
           </div>
 

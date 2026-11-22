@@ -24,8 +24,11 @@ export const CONTACT = {
   ],
   email: "admissionbharatspaceschool@gmail.com",
 };
-export const SCHOLARSHIP_TEST_DATE = "Sunday, 13 December 2026";
-export const NEXT_COHORT = "January 2027";
+/** BSSTI has no scholarship test — registration is a fixed one-time fee. */
+export const REGISTRATION_OPENS = "8 December 2026";
+export const CLASSES_START = "1 February 2027";
+export const REGISTRATION_FEE = "₹1,499";
+export const NEXT_COHORT = "BSSTI 2027 – Batch 01";
 
 export interface Collaborator {
   name: string;
@@ -90,8 +93,8 @@ export const partners: { name: string; logo: string | null }[] = [
 ];
 
 export const steps = [
-  { title: "Apply", text: "Fill a 10-minute application. No fee, no prior space experience needed." },
-  { title: "Assess", text: "Take the free scholarship test on aptitude, maths and logical reasoning." },
+  { title: "Apply", text: "Fill a 10-minute application. No prior space experience needed." },
+  { title: "Register", text: "Pay the one-time ₹1,499 registration fee once registration opens on 8 December 2026." },
   { title: "Learn", text: "Train live with industry mentors through hands-on, project-first modules." },
   { title: "Intern", text: "Work on real missions with Astrovate Space or a partner organisation." },
   { title: "Get Hired", text: "Get placement support till you land a role in India's space economy." },
@@ -152,7 +155,7 @@ export const faqs = [
   },
   {
     q: "What does the programme cost?",
-    a: "Your scholarship test score decides your fee. Top scorers get up to 100% scholarship, and flexible EMI options are available for the rest. There's no fee to apply or take the test.",
+    a: "BSSTI has a one-time registration fee of ₹1,499. No stipend is offered. The refund and cancellation policy will be shared before payment.",
   },
   {
     q: "Is the internship guaranteed?",
@@ -168,7 +171,7 @@ export const faqs = [
   },
   {
     q: "When does the next cohort start?",
-    a: "The next cohort begins in January 2027. The scholarship test for this cohort is on 13 December 2026, so apply early to secure your slot.",
+    a: "BSSTI 2027 – Batch 01: registration opens on 8 December 2026 and classes start on 1 February 2027.",
   },
 ];
 

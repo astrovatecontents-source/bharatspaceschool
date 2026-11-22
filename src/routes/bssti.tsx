@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Rocket, Sparkles, Video } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { bsstiDetails as d } from "@/data/site";
+import { bsstiDetails as d, programs } from "@/data/site";
+
+const collaborators = programs.find((p) => p.id === "bssti")?.collaborators ?? [];
 
 export const Route = createFileRoute("/bssti")({
   head: () => ({
@@ -55,14 +57,53 @@ function BsstiPage() {
   return (
     <>
       <section className="hero-beam overflow-hidden">
-        <div className="relative mx-auto max-w-5xl px-4 pb-12 pt-16 text-center sm:px-6 lg:pt-24">
-          <p className="eyebrow">Organised by Bharat Space School</p>
-          <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-5xl">
-            Bharat Space Science & Technology Internship <span className="text-gradient">(BSSTI) 2027</span>
-          </h1>
-          <p className="mt-4 text-lg font-semibold text-primary">{d.motto}</p>
-          <p className="mt-2 text-muted-foreground">{d.edition}</p>
-          <div className="mt-8 flex justify-center"><ApplyBtn /></div>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-20">
+          <div className="reveal">
+            <span className="inline-flex rounded-full bg-saffron px-5 py-2 text-sm font-semibold text-primary-foreground">
+              Batch 01 – Registration opens 8 Dec 2026
+            </span>
+            <h1 className="mt-6 text-3xl font-extrabold leading-[1.1] sm:text-5xl">
+              Bharat Space Science &amp; Technology <span className="text-gradient">Internship</span>
+            </h1>
+            <p className="mt-3 font-mono text-sm uppercase tracking-[0.16em] text-accent">{d.motto}</p>
+            <ul className="mt-8 space-y-4 text-base sm:text-lg">
+              {[
+                { icon: Video, text: "Learn through expert-led online sessions, quizzes and guided assignments" },
+                { icon: Sparkles, text: "Python, space science, satellites and AI — then build a capstone project" },
+                { icon: Rocket, text: "Earn a Bharat Space School completion certificate and career-readiness support" },
+              ].map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-3">
+                  <Icon className="mt-1 size-5 shrink-0 text-primary" />
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-9"><ApplyBtn /></div>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted-foreground">
+              <span><strong className="text-foreground">3 Months</strong> · Online</span>
+              <span>Classes start <strong className="text-foreground">1 Feb 2027</strong></span>
+              <span>Fee <strong className="text-foreground">₹1,499</strong> one-time</span>
+            </div>
+          </div>
+
+          <div className="relative reveal [animation-delay:200ms]">
+            <div className="relative overflow-hidden rounded-[2.5rem] border border-border shadow-card">
+              <div className="grid aspect-[4/3.6] grid-cols-2">
+                {collaborators.map((c) => (
+                  <img key={c.name} src={c.campus} alt={`${c.shortName} campus`} className="h-full w-full object-cover" />
+                ))}
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
+              <div className="absolute bottom-5 right-5 flex items-center gap-4 rounded-2xl bg-logo-tile px-5 py-3 shadow-card">
+                {collaborators.map((c) => (
+                  <img key={c.name} src={c.logo} alt={`${c.shortName} logo`} className="h-12 w-auto object-contain sm:h-16" />
+                ))}
+              </div>
+            </div>
+            <p className="mt-4 text-center text-sm text-muted-foreground">
+              In educational collaboration with {collaborators.map((c) => c.shortName).join(" & ")}
+            </p>
+          </div>
         </div>
       </section>
 

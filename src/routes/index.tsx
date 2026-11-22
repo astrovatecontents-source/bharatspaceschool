@@ -13,7 +13,7 @@ import { RocketTrajectory } from "@/components/site/RocketTrajectory";
 import { StatCounter } from "@/components/site/StatCounter";
 import { PartnerMarquee } from "@/components/site/PartnerMarquee";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { CONTACT, faqs, programs, stats, steps, testimonials, SCHOLARSHIP_TEST_DATE, WHATSAPP_LINK } from "@/data/site";
+import { CONTACT, faqs, programs, stats, steps, testimonials, REGISTRATION_OPENS, WHATSAPP_LINK } from "@/data/site";
 import { ProgramCard } from "@/components/site/ProgramCard";
 import { ProgramsComingSoon } from "@/components/site/ProgramsComingSoon";
 import heroImg from "@/assets/hero-student.jpg";
@@ -61,15 +61,14 @@ function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-20">
         <div className="reveal">
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.16em] text-accent">
-            <Sparkles className="size-3.5" /> Admissions open · Jan 2027 cohort
+            <Sparkles className="size-3.5" /> BSSTI 2027 · Registration opens 8 Dec
           </span>
           <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
             Launch Your Career in <span className="text-gradient">India's Space Economy</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             Train with mission engineers, build satellites, rockets and space-AI projects, and intern
-            with <span className="font-semibold text-foreground">Astrovate Space</span>. Pay based on
-            your scholarship score — up to 100% fee waiver.
+            with <span className="font-semibold text-foreground">Astrovate Space</span>.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild variant="hero" size="xl">
@@ -114,8 +113,8 @@ function Hero() {
             </div>
           </div>
           <div className="glass absolute -top-5 right-4 rounded-2xl px-4 py-3 shadow-card">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Scholarship test</p>
-            <p className="mt-1 text-sm font-semibold">13 Dec 2026</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Classes start</p>
+            <p className="mt-1 text-sm font-semibold">1 Feb 2027</p>
           </div>
         </div>
       </div>
@@ -312,12 +311,12 @@ function FinalCta() {
         <div className="absolute -left-20 -top-20 size-72 rounded-full bg-primary/20 blur-3xl" />
         <div className="absolute -bottom-24 -right-16 size-80 rounded-full bg-accent/15 blur-3xl" />
         <div className="relative">
-          <p className="eyebrow">Next scholarship test · {SCHOLARSHIP_TEST_DATE}</p>
+          <p className="eyebrow">Registration opens · {REGISTRATION_OPENS}</p>
           <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-extrabold leading-tight sm:text-5xl">
             India is going to space. <span className="text-gradient">Are you coming along?</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
-            Applications take 10 minutes. Seats for the January 2027 cohort are limited.
+            Applications take 10 minutes. Seats for BSSTI 2027 – Batch 01 are limited.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild variant="hero" size="xl">
