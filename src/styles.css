@@ -294,6 +294,40 @@
   background: radial-gradient(closest-side, rgb(47 98 255 / 20%), transparent);
 }
 
+/* Perspective grid floor: a glowing brand-tinted grid rising from the bottom of a section. */
+.grid-floor {
+  isolation: isolate;
+}
+
+.grid-floor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary) 22%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform-origin: 50% 100%;
+  transform: perspective(600px) rotateX(62deg) scale(2.2);
+  mask-image: linear-gradient(to top, black 0%, transparent 55%);
+}
+
+.grid-floor::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 55%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 90% at 50% 100%,
+    color-mix(in oklab, var(--primary) 16%, transparent),
+    transparent 70%
+  );
+}
+
 /* Rocket trajectory path drawing */
 .trajectory-path {
   stroke-dasharray: 6 10;

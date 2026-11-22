@@ -9,7 +9,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { RocketTrajectory } from "@/components/site/RocketTrajectory";
 import { StatCounter } from "@/components/site/StatCounter";
 import { PartnerMarquee } from "@/components/site/PartnerMarquee";
 import { SectionHeading } from "@/components/site/SectionHeading";
@@ -17,6 +16,7 @@ import { CONTACT, faqs, programs, stats, steps, testimonials, REGISTRATION_OPENS
 import { ProgramCard } from "@/components/site/ProgramCard";
 import { ProgramsComingSoon } from "@/components/site/ProgramsComingSoon";
 import heroImg from "@/assets/hero-student.jpg";
+import heroVideo from "@/assets/media/hero-mission.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -56,8 +56,21 @@ function Home() {
 
 function Hero() {
   return (
-    <section className="hero-beam overflow-hidden">
-      <RocketTrajectory />
+    <section className="relative overflow-hidden">
+      <video
+        className="absolute inset-0 size-full object-cover"
+        src={heroVideo.url}
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 bg-background/72" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-background/60 via-transparent to-background"
+        aria-hidden="true"
+      />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-20">
         <div className="reveal">
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.16em] text-accent">
@@ -124,8 +137,8 @@ function Hero() {
 
 function Stats() {
   return (
-    <section className="relative border-y border-border">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 divide-border px-4 sm:px-6 lg:grid-cols-4 lg:divide-x">
+    <section className="grid-floor relative overflow-hidden border-y border-border">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-2 divide-border px-4 sm:px-6 lg:grid-cols-4 lg:divide-x">
         {stats.map((s) => (
           <div key={s.label} className="px-4 py-10 text-center lg:py-12">
             <p className="font-display text-3xl font-bold text-primary sm:text-5xl">
@@ -187,7 +200,7 @@ function ProgramsPreview() {
 
 function HowItWorks() {
   return (
-    <section className="relative overflow-hidden border-y border-border py-24">
+    <section className="grid-floor relative overflow-hidden border-y border-border py-24">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="How it works"
@@ -307,7 +320,7 @@ function Faq() {
 function FinalCta() {
   return (
     <section className="px-4 py-24 sm:px-6">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-primary/30 glass px-6 py-16 text-center sm:px-12">
+      <div className="grid-floor relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-primary/30 glass px-6 py-16 text-center sm:px-12">
         <div className="absolute -left-20 -top-20 size-72 rounded-full bg-primary/20 blur-3xl" />
         <div className="absolute -bottom-24 -right-16 size-80 rounded-full bg-accent/15 blur-3xl" />
         <div className="relative">
