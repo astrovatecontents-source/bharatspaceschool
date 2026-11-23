@@ -15,6 +15,8 @@ import iithLogo from "@/assets/collab/iit-hyderabad-logo.png.asset.json";
 import iistLogo from "@/assets/collab/iist-logo.png.asset.json";
 import iithCampus from "@/assets/collab/iit-hyderabad-campus.jpg.asset.json";
 import iistCampus from "@/assets/collab/iist-campus.jpg.asset.json";
+import frameSolar from "@/assets/updates/mission-frame-24.jpg.asset.json";
+import frameOrbits from "@/assets/updates/mission-frame-14.jpg.asset.json";
 
 export const WHATSAPP_LINK = "https://chat.whatsapp.com/HeTX4ovgntt9nWVGzsN2RK";
 export const CONTACT = {
@@ -25,7 +27,7 @@ export const CONTACT = {
   email: "admissionbharatspaceschool@gmail.com",
 };
 /** BSSTI has no scholarship test — registration is a fixed one-time fee. */
-export const REGISTRATION_OPENS = "8 December 2026";
+export const REGISTRATION_OPENS = "1 December 2026";
 export const CLASSES_START = "1 February 2027";
 export const REGISTRATION_FEE = "₹1,499";
 export const NEXT_COHORT = "BSSTI 2027 – Batch 01";
@@ -72,6 +74,59 @@ export const programs: Program[] = [
   },
 ];
 
+/** Auto-sliding banner at the top of the home hero. All slides are about BSSTI. */
+export const bsstiSlides: {
+  id: string;
+  tag: string;
+  title: string;
+  text: string;
+  chips: string[];
+  image: string;
+  logos?: { name: string; src: string }[];
+  cta: string;
+}[] = [
+  {
+    id: "registration",
+    tag: "BSSTI 2027 · Batch 01",
+    title: "Registration opens 1 December 2026",
+    text: "Bharat Space Science & Technology Internship — building India's next generation of space innovators.",
+    chips: ["1 Dec 2026", "₹1,499 one-time", "Online"],
+    image: frameSolar.url,
+    cta: "Explore Now",
+  },
+  {
+    id: "collaboration",
+    tag: "Educational collaboration",
+    title: "With IIT Hyderabad & IIST Thiruvananthapuram",
+    text: "BSSTI is offered in educational collaboration with two of India's leading science and technology institutes.",
+    chips: ["IIT Hyderabad", "IIST Thiruvananthapuram"],
+    image: iithCampus.url,
+    logos: [
+      { name: "IIT Hyderabad", src: iithLogo.url },
+      { name: "IIST Thiruvananthapuram", src: iistLogo.url },
+    ],
+    cta: "Learn More",
+  },
+  {
+    id: "classes",
+    tag: "BSSTI 2027 · Classes begin",
+    title: "Live online classes from 1 February 2027",
+    text: "Weekly sessions every Thursday, Saturday and Sunday — common foundation modules, your specialisation track and a capstone project.",
+    chips: ["3 Months", "Thu · Sat · Sun", "Capstone project"],
+    image: frameOrbits.url,
+    cta: "View Curriculum",
+  },
+  {
+    id: "tracks",
+    tag: "BSSTI 2027 · Six tracks",
+    title: "A track for every background",
+    text: "Class 12 Science, BSc/MSc, BCA/MCA, BCom, BTech/BE and MTech/ME — learn space science and technology through your own discipline.",
+    chips: ["Tracks A–F", "Discipline-based", "Completion certificate"],
+    image: iistCampus.url,
+    cta: "Explore Tracks",
+  },
+];
+
 export const stats = [
   { value: 4800, suffix: "+", label: "Learners trained" },
   { value: 82, suffix: "%", label: "Internship conversions" },
@@ -94,7 +149,7 @@ export const partners: { name: string; logo: string | null }[] = [
 
 export const steps = [
   { title: "Apply", text: "Fill a 10-minute application. No prior space experience needed." },
-  { title: "Register", text: "Pay the one-time ₹1,499 registration fee once registration opens on 8 December 2026." },
+  { title: "Register", text: "Pay the one-time ₹1,499 registration fee once registration opens on 1 December 2026." },
   { title: "Learn", text: "Train live with industry mentors through hands-on, project-first modules." },
   { title: "Intern", text: "Work on real missions with Astrovate Space or a partner organisation." },
   { title: "Get Hired", text: "Get placement support till you land a role in India's space economy." },
@@ -171,7 +226,7 @@ export const faqs = [
   },
   {
     q: "When does the next cohort start?",
-    a: "BSSTI 2027 – Batch 01: registration opens on 8 December 2026 and classes start on 1 February 2027.",
+    a: "BSSTI 2027 – Batch 01: registration opens on 1 December 2026 and classes start on 1 February 2027.",
   },
 ];
 
@@ -219,7 +274,7 @@ export const bsstiDetails = {
   ],
   schedule: [
     ["Programme", "BSSTI 2027 – Batch 01"],
-    ["Registration Opens", "8 December 2026"],
+    ["Registration Opens", "1 December 2026"],
     ["Classes Commence", "1 February 2027"],
     ["Duration", "3 Months"],
     ["Learning Period", "February–April 2027"],

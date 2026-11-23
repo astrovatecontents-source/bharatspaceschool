@@ -15,6 +15,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { FloatingContact } from "@/components/site/FloatingContact";
 import { SiteBackdrop } from "@/components/site/SiteBackdrop";
+import { RegistrationNoticeProvider } from "@/components/site/RegistrationNotice";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -139,6 +140,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <RegistrationNoticeProvider>
       <SiteBackdrop />
       <Navbar />
       <main className="pb-20 sm:pb-0">
@@ -147,6 +149,7 @@ function RootComponent() {
       </main>
       <Footer />
       <FloatingContact />
+      </RegistrationNoticeProvider>
     </QueryClientProvider>
   );
 }

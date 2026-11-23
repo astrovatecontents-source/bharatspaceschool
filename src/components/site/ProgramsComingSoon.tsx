@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useRegistrationGate } from "@/components/site/RegistrationNotice";
 
 export function ProgramsComingSoon() {
+  const gate = useRegistrationGate();
   return (
     <div className="glass relative overflow-hidden rounded-3xl px-6 py-14 text-center sm:px-12">
       <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-primary/15 text-primary">
@@ -18,7 +20,7 @@ export function ProgramsComingSoon() {
       </p>
       <div className="mt-8 flex justify-center">
         <Button asChild variant="hero" size="xl">
-          <Link to="/apply" search={{}}>
+          <Link to="/apply" search={{}} onClick={gate}>
             Apply & get notified <ArrowRight />
           </Link>
         </Button>

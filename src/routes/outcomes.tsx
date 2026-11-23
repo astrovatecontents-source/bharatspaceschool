@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Briefcase, Building2, GraduationCap, Rocket, TrendingUp, Trophy, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useRegistrationGate } from "@/components/site/RegistrationNotice";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { StatCounter } from "@/components/site/StatCounter";
 import { alumni } from "@/data/site";
@@ -76,6 +77,7 @@ function initials(name: string) {
 }
 
 function OutcomesPage() {
+  const gate = useRegistrationGate();
   return (
     <>
       <section className="hero-beam overflow-hidden">
@@ -218,7 +220,7 @@ function OutcomesPage() {
           </div>
           <div className="mt-14 text-center">
             <Button asChild variant="hero" size="xl">
-              <Link to="/apply" search={{}}>
+              <Link to="/apply" search={{}} onClick={gate}>
                 Build your own mission <ArrowRight />
               </Link>
             </Button>

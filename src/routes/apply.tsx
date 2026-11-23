@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  CalendarClock,
   CalendarDays,
   Check,
   CheckCircle2,
@@ -28,7 +29,8 @@ import {
   stepFields,
   type ApplicationValues,
 } from "@/lib/application-schema";
-import { programs, NEXT_COHORT, REGISTRATION_OPENS, CLASSES_START, REGISTRATION_FEE } from "@/data/site";
+import { programs, NEXT_COHORT, REGISTRATION_OPENS, CLASSES_START, REGISTRATION_FEE, WHATSAPP_LINK } from "@/data/site";
+import { isRegistrationOpen } from "@/lib/registration";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/apply")({
@@ -40,7 +42,7 @@ export const Route = createFileRoute("/apply")({
       {
         name: "description",
         content:
-          "Apply for the Bharat Space Science & Technology Internship (BSSTI) 2027. Registration opens 8 December 2026; classes start 1 February 2027.",
+          "Apply for the Bharat Space Science & Technology Internship (BSSTI) 2027. Registration opens 1 December 2026; classes start 1 February 2027.",
       },
       { property: "og:title", content: "Apply to Bharat Space School" },
       {
@@ -119,6 +121,7 @@ function ApplyPage() {
   };
 
   if (submitted) return <SuccessScreen {...submitted} />;
+  if (!isRegistrationOpen()) return <RegistrationClosed />;
 
   const progress = ((step + 1) / STEPS.length) * 100;
   const selectedTrack = watch("track");
@@ -502,6 +505,50 @@ function SuccessScreen({ id, name, email, track }: { id: string; name: string; e
           </Button>
           <Button asChild variant="glass" size="xl">
             <Link to="/">Back to home</Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RegistrationClosed() {
+  return (
+    <section className="hero-beam overflow-hidden">
+      <div className="relative mx-auto max-w-2xl px-4 py-20 text-center sm:px-6 lg:py-28">
+        <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-primary/15 text-primary">
+          <CalendarClock className="size-8" />
+        </span>
+        <p className="eyebrow mt-6">{NEXT_COHORT}</p>
+        <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-5xl">
+          Registration for BSSTI is <span className="text-gradient">not open yet</span>
+        </h1>
+        <p className="mx-auto mt-5 max-w-lg text-lg text-muted-foreground">
+          Registration opens on <span className="font-semibold text-foreground">{REGISTRATION_OPENS}</span>. Join our
+          WhatsApp community to get notified the moment it opens.
+        </p>
+        <div className="glass mx-auto mt-8 grid max-w-md grid-cols-3 gap-2 rounded-2xl p-3 text-sm">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">Opens</p>
+            <p className="mt-1 font-semibold">1 Dec 2026</p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">Classes</p>
+            <p className="mt-1 font-semibold">{CLASSES_START.replace(" February ", " Feb ")}</p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">Fee</p>
+            <p className="mt-1 font-semibold">{REGISTRATION_FEE}</p>
+          </div>
+        </div>
+        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <Button asChild variant="hero" size="xl">
+            <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">
+              Get notified on WhatsApp <ArrowRight />
+            </a>
+          </Button>
+          <Button asChild variant="glass" size="xl">
+            <Link to="/bssti">Learn about BSSTI</Link>
           </Button>
         </div>
       </div>

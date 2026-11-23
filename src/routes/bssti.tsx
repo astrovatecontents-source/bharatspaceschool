@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Rocket, Sparkles, Video } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { useRegistrationGate } from "@/components/site/RegistrationNotice";
 import { bsstiDetails as d, programs } from "@/data/site";
 
 const collaborators = programs.find((p) => p.id === "bssti")?.collaborators ?? [];
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/bssti")({
       { title: "BSSTI 2027 – Batch 01 | Bharat Space School" },
       { name: "description", content: "Full details of the Bharat Space Science & Technology Internship: curriculum, eligibility, schedule, fee, assessment and career pathways." },
       { property: "og:title", content: "BSSTI 2027 – Bharat Space Science & Technology Internship" },
-      { property: "og:description", content: "3-month online internship by Bharat Space School. Registration opens 8 December 2026." },
+      { property: "og:description", content: "3-month online internship by Bharat Space School. Registration opens 1 December 2026." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -44,9 +45,10 @@ function Bullets({ items }: { items: string[] }) {
 }
 
 function ApplyBtn() {
+  const gate = useRegistrationGate();
   return (
     <Button asChild variant="hero" size="pill">
-      <Link to="/apply" search={{ track: "bssti" }}>
+      <Link to="/apply" search={{ track: "bssti" }} onClick={gate}>
         Apply for BSSTI <ArrowRight />
       </Link>
     </Button>
@@ -60,7 +62,7 @@ function BsstiPage() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-20">
           <div className="reveal">
             <span className="inline-flex rounded-full bg-saffron px-5 py-2 text-sm font-semibold text-primary-foreground">
-              Batch 01 – Registration opens 8 Dec 2026
+              Batch 01 – Registration opens 1 Dec 2026
             </span>
             <h1 className="mt-6 text-3xl font-extrabold leading-[1.1] sm:text-5xl">
               Bharat Space Science &amp; Technology <span className="text-gradient">Internship</span>
@@ -195,7 +197,7 @@ function BsstiPage() {
         <Section n={13} title="Why Choose BSSTI?"><Bullets items={d.why} /></Section>
         <Section n={14} title="Important Programme Information"><Bullets items={d.important} /></Section>
         <Section n={15} title="Registration & Contact">
-          <p><strong className="text-foreground">Registration Opens:</strong> 8 December 2026</p>
+          <p><strong className="text-foreground">Registration Opens:</strong> 1 December 2026</p>
           <p><strong className="text-foreground">Programme Commencement:</strong> 1 February 2027</p>
           <p className="text-lg font-semibold text-foreground">Apply Now and Begin Your Journey into Space Science & Technology.</p>
           <p className="italic">Building India's Next Generation of Space Innovators.</p>

@@ -1,6 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { WHATSAPP_LINK } from "@/data/site";
+import { useRegistrationGate } from "@/components/site/RegistrationNotice";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -13,6 +14,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 export function FloatingContact() {
   const { pathname } = useLocation();
   const onApply = pathname.startsWith("/apply");
+  const gate = useRegistrationGate();
 
   return (
     <>
@@ -35,11 +37,12 @@ export function FloatingContact() {
           <div className="glass fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-x-0 border-b-0 px-4 py-3 sm:hidden">
             <div className="leading-tight">
               <p className="text-sm font-semibold">BSSTI 2027 – Batch 01</p>
-              <p className="text-xs text-muted-foreground">Registration opens 8 Dec</p>
+              <p className="text-xs text-muted-foreground">Registration opens 1 Dec</p>
             </div>
             <Link
               to="/apply"
               search={{}}
+              onClick={gate}
               className="inline-flex h-11 items-center gap-1.5 rounded-full bg-saffron px-5 text-sm font-semibold text-primary-foreground shadow-saffron"
             >
               Apply <ArrowRight className="size-4" />
@@ -49,6 +52,7 @@ export function FloatingContact() {
           <Link
             to="/apply"
             search={{}}
+            onClick={gate}
             className="fixed right-0 top-1/2 z-40 hidden origin-bottom-right -translate-y-1/2 -rotate-90 rounded-t-xl bg-saffron px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground shadow-saffron transition-all hover:px-7 sm:block"
           >
             Apply Now

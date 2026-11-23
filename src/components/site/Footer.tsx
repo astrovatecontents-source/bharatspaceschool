@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone, Linkedin, Instagram, Youtube, Twitter } from "lucide-react";
 import { Logo } from "./Logo";
+import { useRegistrationGate } from "@/components/site/RegistrationNotice";
 import { CONTACT, programs } from "@/data/site";
 
 export function Footer() {
+  const gate = useRegistrationGate();
   return (
     <footer className="relative overflow-hidden border-t border-border">
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
@@ -33,7 +35,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               {programs.map((p) => (
                 <li key={p.id}>
-                  <Link to="/apply" search={{ track: p.id }} className="text-muted-foreground hover:text-foreground">
+                  <Link to="/apply" search={{ track: p.id }} onClick={gate} className="text-muted-foreground hover:text-foreground">
                     {p.abbreviation} — {p.duration}, {p.mode}
                   </Link>
                 </li>
@@ -51,7 +53,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li><Link to="/" className="text-muted-foreground hover:text-foreground">Home</Link></li>
               <li><Link to="/outcomes" className="text-muted-foreground hover:text-foreground">Outcomes & Internships</Link></li>
-              <li><Link to="/apply" search={{}} className="text-muted-foreground hover:text-foreground">Apply</Link></li>
+              <li><Link to="/apply" search={{}} onClick={gate} className="text-muted-foreground hover:text-foreground">Apply</Link></li>
               <li><Link to="/bssti" className="text-muted-foreground hover:text-foreground">BSSTI Internship</Link></li>
             </ul>
           </div>

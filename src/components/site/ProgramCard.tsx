@@ -2,9 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, Monitor, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Program } from "@/data/site";
+import { useRegistrationGate } from "@/components/site/RegistrationNotice";
 
 /** Masai-style programme card: campus photos with collaborator logos, then title, duration, mode and batch. */
 export function ProgramCard({ program: p }: { program: Program }) {
+  const gate = useRegistrationGate();
   const collabNames = p.collaborators.map((c) => c.shortName).join(" & ");
   return (
     <article className="group flex flex-col rounded-[2rem] border border-border bg-card-gradient p-4 shadow-card transition-all hover:border-accent/40 sm:p-5">
@@ -59,7 +61,7 @@ export function ProgramCard({ program: p }: { program: Program }) {
             <Link to="/bssti">Learn More</Link>
           </Button>
           <Button asChild variant="hero" size="pill" className="w-full sm:flex-1">
-            <Link to="/apply" search={{ track: p.id }}>
+            <Link to="/apply" search={{ track: p.id }} onClick={gate}>
               Apply for {p.abbreviation} <ArrowRight />
             </Link>
           </Button>

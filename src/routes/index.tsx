@@ -15,6 +15,8 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { CONTACT, faqs, programs, stats, steps, testimonials, REGISTRATION_OPENS, WHATSAPP_LINK } from "@/data/site";
 import { ProgramCard } from "@/components/site/ProgramCard";
 import { ProgramsComingSoon } from "@/components/site/ProgramsComingSoon";
+import { HeroUpdates } from "@/components/site/HeroUpdates";
+import { useRegistrationGate } from "@/components/site/RegistrationNotice";
 import heroImg from "@/assets/hero-student.jpg";
 import heroVideo from "@/assets/media/hero-mission.mp4.asset.json";
 
@@ -55,6 +57,7 @@ function Home() {
 }
 
 function Hero() {
+  const gate = useRegistrationGate();
   return (
     <section className="relative overflow-hidden">
       <video
@@ -71,10 +74,13 @@ function Hero() {
         className="absolute inset-0 bg-gradient-to-b from-background/60 via-transparent to-background"
         aria-hidden="true"
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-20">
+      <div className="relative mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:pt-8">
+        <HeroUpdates />
+      </div>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-16">
         <div className="reveal">
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.16em] text-accent">
-            <Sparkles className="size-3.5" /> BSSTI 2027 · Registration opens 8 Dec
+            <Sparkles className="size-3.5" /> BSSTI 2027 · Registration opens 1 Dec
           </span>
           <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
             Launch Your Career in <span className="text-gradient">India's Space Economy</span>
@@ -85,7 +91,7 @@ function Hero() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild variant="hero" size="xl">
-              <Link to="/apply" search={{}}>
+              <Link to="/apply" search={{}} onClick={gate}>
                 Apply Now <ArrowRight />
               </Link>
             </Button>
@@ -318,6 +324,7 @@ function Faq() {
 }
 
 function FinalCta() {
+  const gate = useRegistrationGate();
   return (
     <section className="px-4 py-24 sm:px-6">
       <div className="grid-floor relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-primary/30 glass px-6 py-16 text-center sm:px-12">
@@ -333,7 +340,7 @@ function FinalCta() {
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild variant="hero" size="xl">
-              <Link to="/apply" search={{}}>
+              <Link to="/apply" search={{}} onClick={gate}>
                 Start your application <ArrowRight />
               </Link>
             </Button>
