@@ -514,43 +514,40 @@ function SuccessScreen({ id, name, email, track }: { id: string; name: string; e
 
 function RegistrationClosed() {
   return (
-    <section className="hero-beam overflow-hidden">
-      <div className="relative mx-auto max-w-2xl px-4 py-20 text-center sm:px-6 lg:py-28">
-        <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-primary/15 text-primary">
-          <CalendarClock className="size-8" />
-        </span>
-        <p className="eyebrow mt-6">{NEXT_COHORT}</p>
-        <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-5xl">
-          Registration for BSSTI is <span className="text-gradient">not open yet</span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-lg text-lg text-muted-foreground">
-          Registration opens on <span className="font-semibold text-foreground">{REGISTRATION_OPENS}</span>. Join our
-          WhatsApp community to get notified the moment it opens.
-        </p>
-        <div className="glass mx-auto mt-8 grid max-w-md grid-cols-3 gap-2 rounded-2xl p-3 text-sm">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">Opens</p>
-            <p className="mt-1 font-semibold">1 Dec 2026</p>
-          </div>
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">Classes</p>
-            <p className="mt-1 font-semibold">{CLASSES_START.replace(" February ", " Feb ")}</p>
-          </div>
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">Fee</p>
-            <p className="mt-1 font-semibold">{REGISTRATION_FEE}</p>
-          </div>
+    <section className="overflow-hidden">
+      <div className="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
+        <div className="relative">
+          <span className="grid size-24 place-items-center rounded-3xl border border-border bg-secondary/60 text-foreground shadow-card">
+            <CalendarClock className="size-12" />
+          </span>
+          <span className="absolute -bottom-2 -right-3 grid size-10 place-items-center rounded-full bg-primary font-display text-xl font-extrabold text-primary-foreground shadow-saffron">
+            !
+          </span>
         </div>
-        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button asChild variant="hero" size="xl">
+        <h1 className="mt-8 text-2xl font-bold sm:text-3xl">Registration Not Open Yet</h1>
+        <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+          We're sorry! Registration for {NEXT_COHORT} is not open at this time.
+        </p>
+        <span className="mt-8 inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-primary/10 px-4 py-1.5 text-sm">
+          <Sparkles className="size-4 text-primary" /> What You Can Do.
+        </span>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Registration opens on <span className="font-semibold text-foreground">{REGISTRATION_OPENS}</span>. Classes start{" "}
+          {CLASSES_START} · Fee {REGISTRATION_FEE}.
+          <br />
+          Join our WhatsApp community to get notified the moment it opens.
+        </p>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <Button asChild variant="hero" size="pill">
             <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">
               Get notified on WhatsApp <ArrowRight />
             </a>
           </Button>
-          <Button asChild variant="glass" size="xl">
+          <Button asChild variant="glass" size="pill">
             <Link to="/bssti">Learn about BSSTI</Link>
           </Button>
         </div>
+        <p className="mt-12 font-display text-sm font-bold tracking-wide text-muted-foreground">Bharat Space School</p>
       </div>
     </section>
   );

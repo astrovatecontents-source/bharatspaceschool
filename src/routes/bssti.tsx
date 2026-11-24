@@ -1,3 +1,4 @@
+import certificateImg from "@/assets/bssti/bssti-demo-certificate.png.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Rocket, Sparkles, Video } from "lucide-react";
 import type { ReactNode } from "react";
@@ -110,7 +111,20 @@ function BsstiPage() {
       </section>
 
       <div className="mx-auto max-w-5xl space-y-6 px-4 pb-24 sm:px-6">
-        <Section n={1} title="About the Programme">{d.about.map((p) => <p key={p}>{p}</p>)}</Section>
+        <Section n={1} title="About the Programme">
+          {d.about.map((p) => <p key={p}>{p}</p>)}
+          <figure className="mt-6">
+            <img
+              src={certificateImg.url}
+              alt="Demo BSSTI certificate of completion"
+              loading="lazy"
+              className="w-full rounded-2xl border border-border shadow-card"
+            />
+            <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+              Demo certificate — for illustration only.
+            </figcaption>
+          </figure>
+        </Section>
         <Section n={2} title="Programme Objectives"><Bullets items={d.objectives} /></Section>
         <Section n={3} title="Programme Highlights"><Bullets items={d.highlights} /></Section>
         <Section n={4} title="Programme Schedule">
