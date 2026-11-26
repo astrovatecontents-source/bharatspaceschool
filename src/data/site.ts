@@ -127,11 +127,20 @@ export const bsstiSlides: {
   },
 ];
 
+export const placementMetrics = {
+  supportPercent: 100,
+  averagePackageLpa: 8.5,
+  highestPackageLpa: 82,
+};
+
+export const placementSummary = `${placementMetrics.supportPercent}% placement support. Average package ${placementMetrics.averagePackageLpa} LPA. Highest package ${placementMetrics.highestPackageLpa} LPA.`;
+
 export const stats = [
   { value: 4800, suffix: "+", label: "Learners trained" },
-  { value: 82, suffix: "%", label: "Internship conversions" },
+  { value: placementMetrics.supportPercent, suffix: "%", label: "Placement support" },
   { value: 60, suffix: "+", label: "Partner organisations" },
-  { value: 6.8, suffix: " LPA", label: "Average starting salary", decimals: 1 },
+  { value: placementMetrics.averagePackageLpa, suffix: " LPA", label: "Average package", decimals: 1 },
+  { value: placementMetrics.highestPackageLpa, suffix: " LPA", label: "Highest package" },
 ];
 
 /** logo: null renders the Astrovate Space orbit mark. */
@@ -214,7 +223,7 @@ export const faqs = [
   },
   {
     q: "Is the internship guaranteed?",
-    a: "Every learner who clears the capstone review is matched with an internship at Astrovate Space or one of our 60+ partner organisations. 82% of interns have converted to full-time roles so far.",
+    a: `Every learner who clears the capstone review is matched with an internship at Astrovate Space or one of our 60+ partner organisations. We provide ${placementMetrics.supportPercent}% placement support; this is not a guarantee of employment.`,
   },
   {
     q: "Can I study while in college or working?",

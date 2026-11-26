@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useRegistrationGate } from "@/components/site/RegistrationNotice";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { StatCounter } from "@/components/site/StatCounter";
-import { alumni } from "@/data/site";
+import { alumni, placementMetrics, placementSummary } from "@/data/site";
 import cubesatImg from "@/assets/project-cubesat.jpg";
 import missionImg from "@/assets/project-missionops.jpg";
 import propulsionImg from "@/assets/project-propulsion.jpg";
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/outcomes")({
       { property: "og:title", content: "Outcomes & Internships | Bharat Space School" },
       {
         property: "og:description",
-        content: "82% internship conversion. 60+ hiring partners. Meet the alumni building India's space future.",
+        content: placementSummary,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -32,9 +32,9 @@ export const Route = createFileRoute("/outcomes")({
 });
 
 const highlights = [
-  { icon: TrendingUp, value: 18, suffix: " LPA", label: "Highest package", decimals: 0 },
-  { icon: Briefcase, value: 6.8, suffix: " LPA", label: "Average starting salary", decimals: 1 },
-  { icon: Users, value: 82, suffix: "%", label: "Internship-to-job conversion", decimals: 0 },
+  { icon: TrendingUp, value: placementMetrics.highestPackageLpa, suffix: " LPA", label: "Highest package", decimals: 0 },
+  { icon: Briefcase, value: placementMetrics.averagePackageLpa, suffix: " LPA", label: "Average package", decimals: 1 },
+  { icon: Users, value: placementMetrics.supportPercent, suffix: "%", label: "Placement support", decimals: 0 },
   { icon: Building2, value: 60, suffix: "+", label: "Hiring partners", decimals: 0 },
 ];
 

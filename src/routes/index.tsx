@@ -12,7 +12,7 @@ import {
 import { StatCounter } from "@/components/site/StatCounter";
 import { PartnerMarquee } from "@/components/site/PartnerMarquee";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { CONTACT, faqs, programs, stats, steps, testimonials, REGISTRATION_OPENS, WHATSAPP_LINK } from "@/data/site";
+import { CONTACT, faqs, placementMetrics, programs, stats, steps, testimonials, REGISTRATION_OPENS, WHATSAPP_LINK } from "@/data/site";
 import { ProgramCard } from "@/components/site/ProgramCard";
 import { ProgramsComingSoon } from "@/components/site/ProgramsComingSoon";
 import { HeroUpdates } from "@/components/site/HeroUpdates";
@@ -127,8 +127,8 @@ function Hero() {
               <Star className="size-5" />
             </span>
             <div>
-              <p className="font-display text-lg font-bold leading-none">82%</p>
-              <p className="text-xs text-muted-foreground">interns converted to full-time</p>
+              <p className="font-display text-lg font-bold leading-none">{placementMetrics.supportPercent}%</p>
+              <p className="text-xs text-muted-foreground">placement support</p>
             </div>
           </div>
           <div className="glass absolute -top-5 right-4 rounded-2xl px-4 py-3 shadow-card">
@@ -144,7 +144,7 @@ function Hero() {
 function Stats() {
   return (
     <section className="grid-floor relative overflow-hidden border-y border-border">
-      <div className="relative mx-auto grid max-w-7xl grid-cols-2 divide-border px-4 sm:px-6 lg:grid-cols-4 lg:divide-x">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-2 divide-border px-4 sm:px-6 lg:grid-cols-5 lg:divide-x">
         {stats.map((s) => (
           <div key={s.label} className="px-4 py-10 text-center lg:py-12">
             <p className="font-display text-3xl font-bold text-primary sm:text-5xl">
