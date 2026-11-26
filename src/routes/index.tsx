@@ -147,7 +147,7 @@ function Stats() {
       <div className="relative mx-auto grid max-w-7xl grid-cols-2 divide-border px-4 sm:px-6 lg:grid-cols-5 lg:divide-x">
         {stats.map((s) => (
           <div key={s.label} className="px-4 py-10 text-center lg:py-12">
-            <p className="font-display text-3xl font-bold text-primary sm:text-5xl">
+            <p className="font-display text-3xl font-bold text-primary sm:text-5xl lg:text-4xl">
               <StatCounter value={s.value} suffix={s.suffix} decimals={s.decimals ?? 0} />
             </p>
             <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
