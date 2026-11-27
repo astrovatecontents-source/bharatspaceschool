@@ -27,7 +27,7 @@ export const CONTACT = {
   email: "admissionbharatspaceschool@gmail.com",
 };
 /** BSSTI has no scholarship test — registration is a fixed one-time fee. */
-export const REGISTRATION_OPENS = "1 December 2026";
+export const REGISTRATION_OPENS = "27 November 2026";
 export const CLASSES_START = "1 February 2027";
 export const REGISTRATION_FEE = "₹1,499";
 export const NEXT_COHORT = "BSSTI 2027 – Batch 01";
@@ -88,9 +88,9 @@ export const bsstiSlides: {
   {
     id: "registration",
     tag: "BSSTI 2027 · Batch 01",
-    title: "Registration opens 1 December 2026",
+    title: "Registration is now open",
     text: "Bharat Space Science & Technology Internship — building India's next generation of space innovators.",
-    chips: ["1 Dec 2026", "₹1,499 one-time", "Online"],
+    chips: ["Open now", "₹1,499 one-time", "Online"],
     image: frameSolar.url,
     cta: "Explore Now",
   },
@@ -158,7 +158,7 @@ export const partners: { name: string; logo: string | null }[] = [
 
 export const steps = [
   { title: "Apply", text: "Fill a 10-minute application. No prior space experience needed." },
-  { title: "Register", text: "Pay the one-time ₹1,499 registration fee once registration opens on 1 December 2026." },
+  { title: "Register", text: "Pay the one-time ₹1,499 registration fee — registration is open now." },
   { title: "Learn", text: "Train live with industry mentors through hands-on, project-first modules." },
   { title: "Intern", text: "Work on real missions with Astrovate Space or a partner organisation." },
   { title: "Get Hired", text: "Get placement support till you land a role in India's space economy." },
@@ -235,7 +235,7 @@ export const faqs = [
   },
   {
     q: "When does the next cohort start?",
-    a: "BSSTI 2027 – Batch 01: registration opens on 1 December 2026 and classes start on 1 February 2027.",
+    a: "BSSTI 2027 – Batch 01: registration is open now and classes start on 1 February 2027.",
   },
 ];
 
@@ -283,7 +283,7 @@ export const bsstiDetails = {
   ],
   schedule: [
     ["Programme", "BSSTI 2027 – Batch 01"],
-    ["Registration Opens", "1 December 2026"],
+    ["Registration", "Open now"],
     ["Classes Commence", "1 February 2027"],
     ["Duration", "3 Months"],
     ["Learning Period", "February–April 2027"],

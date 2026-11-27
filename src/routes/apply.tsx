@@ -32,6 +32,7 @@ import {
 import { programs, NEXT_COHORT, REGISTRATION_OPENS, CLASSES_START, REGISTRATION_FEE, WHATSAPP_LINK } from "@/data/site";
 import { isRegistrationOpen } from "@/lib/registration";
 import { cn } from "@/lib/utils";
+import { PaymentScreen } from "@/components/site/PaymentScreen";
 
 export const Route = createFileRoute("/apply")({
   validateSearch: (search: Record<string, unknown>): { track?: string } =>
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/apply")({
       {
         name: "description",
         content:
-          "Apply for the Bharat Space Science & Technology Internship (BSSTI) 2027. Registration opens 1 December 2026; classes start 1 February 2027.",
+          "Apply for the Bharat Space Science & Technology Internship (BSSTI) 2027. Registration is open — one-time fee ₹1,499; classes start 1 February 2027.",
       },
       { property: "og:title", content: "Apply to Bharat Space School" },
       {
@@ -69,7 +70,7 @@ function ApplyPage() {
   const { track: initialTrack } = Route.useSearch();
   const validTrack = programs.some((p) => p.id === initialTrack) ? initialTrack : undefined;
   const [step, setStep] = useState(0);
-  const [submitted, setSubmitted] = useState<{ id: string; name: string; email: string; track: string } | null>(
+  const [submitted, setSubmitted] = useState<{ id: string; name: string; email: string; track: string; utr?: string } | null>(
     null,
   );
 
@@ -120,6 +121,7 @@ function ApplyPage() {
     scrollTop();
   };
 
+  if (submitted && !submitted.utr) return <PaymentScreen id={submitted.id} name={submitted.name} onPaid={(utr) => { setSubmitted({ ...submitted, utr }); scrollTop(); }} />;
   if (submitted) return <SuccessScreen {...submitted} />;
   if (!isRegistrationOpen()) return <RegistrationClosed />;
 
@@ -168,7 +170,7 @@ function ApplyPage() {
             <p className="flex items-center gap-2 font-semibold text-accent">
               <CalendarDays className="size-4" /> Key dates
             </p>
-            <p className="mt-1 text-muted-foreground">Registration opens {REGISTRATION_OPENS}</p>
+            <p className="mt-1 text-muted-foreground">Registration open now</p>
             <p className="text-muted-foreground">Classes start {CLASSES_START} · Online</p>
             <p className="text-muted-foreground">One-time registration fee {REGISTRATION_FEE}</p>
           </div>
@@ -441,10 +443,10 @@ function ErrorText({ message }: { message?: string | undefined }) {
   );
 }
 
-function SuccessScreen({ id, name, email, track }: { id: string; name: string; email: string; track: string }) {
+function SuccessScreen({ id, name, email, track, utr }: { id: string; name: string; email: string; track: string; utr?: string }) {
   const nextSteps = [
     { icon: Mail, title: "Check your inbox", text: `We've sent a confirmation to ${email}. Add us to your contacts so you don't miss updates.` },
-    { icon: ClipboardCheck, title: "Complete registration", text: `When registration opens on ${REGISTRATION_OPENS}, we'll share the link to pay the one-time ${REGISTRATION_FEE} fee, along with the refund and cancellation policy.` },
+    { icon: ClipboardCheck, title: "Payment verification", text: `Your ${REGISTRATION_FEE} payment reference is with our team. We match it against our bank statement and confirm your seat by email within 24–48 hours.` },
     { icon: CheckCircle2, title: "Verification", text: "The programme team verifies your details and confirms your seat and academic pathway." },
     { icon: Rocket, title: "Classes begin", text: `${NEXT_COHORT} starts on ${CLASSES_START} · Online · 3 months.` },
   ];
@@ -460,20 +462,21 @@ function SuccessScreen({ id, name, email, track }: { id: string; name: string; e
         <div className="reveal mx-auto grid size-20 place-items-center rounded-full bg-success/15 text-success">
           <CheckCircle2 className="size-10" />
         </div>
-        <p className="eyebrow mt-8">Application received</p>
+        <p className="eyebrow mt-8">Registration submitted</p>
         <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-5xl">
           You're on the launch pad, <span className="text-gradient">{name}!</span>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
           Your application for <span className="font-semibold text-foreground">{track}</span> is in. Your
           application ID is <span className="font-mono text-accent">{id}</span>.
+          {utr && <> Payment reference (UTR) <span className="font-mono text-accent">{utr}</span> — pending verification.</>}
         </p>
 
         <div className="mt-10 rounded-3xl border border-primary/40 bg-primary/10 p-6 text-left sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Classes begin</p>
             <p className="mt-2 font-display text-2xl font-bold">{CLASSES_START}</p>
-            <p className="mt-1 text-sm text-muted-foreground">Online · Registration opens {REGISTRATION_OPENS}</p>
+            <p className="mt-1 text-sm text-muted-foreground">Online · 3 months</p>
           </div>
           <Button asChild variant="hero" size="pill" className="mt-5 sm:mt-0">
             <a href={calendarUrl} target="_blank" rel="noreferrer">

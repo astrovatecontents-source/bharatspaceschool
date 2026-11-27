@@ -32,7 +32,7 @@ export function Navbar() {
       )}
     >
       <div className="bg-saffron py-1.5 text-center font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-primary-foreground">
-        BSSTI 2027<span className="hidden sm:inline"> · Registration opens 1 Dec 2026</span> ·{" "}
+        BSSTI 2027<span className="hidden sm:inline"> · Registration open now</span> ·{" "}
         <Link to="/bssti" className="underline underline-offset-2">
           Learn more
         </Link>

@@ -37,7 +37,7 @@ export function FloatingContact() {
           <div className="glass fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-x-0 border-b-0 px-4 py-3 sm:hidden">
             <div className="leading-tight">
               <p className="text-sm font-semibold">BSSTI 2027 – Batch 01</p>
-              <p className="text-xs text-muted-foreground">Registration opens 1 Dec</p>
+              <p className="text-xs text-muted-foreground">Registration open now</p>
             </div>
             <Link
               to="/apply"

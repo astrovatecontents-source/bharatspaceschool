@@ -80,7 +80,7 @@ function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-16">
         <div className="reveal">
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.16em] text-accent">
-            <Sparkles className="size-3.5" /> BSSTI 2027 · Registration opens 1 Dec
+            <Sparkles className="size-3.5" /> BSSTI 2027 · Registration open now
           </span>
           <h1 className="mt-6 text-[2.5rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
             Launch Your Career in <span className="text-gradient">India's Space Economy</span>
@@ -331,7 +331,7 @@ function FinalCta() {
         <div className="absolute -left-20 -top-20 size-72 rounded-full bg-primary/20 blur-3xl" />
         <div className="absolute -bottom-24 -right-16 size-80 rounded-full bg-accent/15 blur-3xl" />
         <div className="relative">
-          <p className="eyebrow">Registration opens · {REGISTRATION_OPENS}</p>
+          <p className="eyebrow">Registration open now</p>
           <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-extrabold leading-tight sm:text-5xl">
             India is going to space. <span className="text-gradient">Are you coming along?</span>
           </h2>
