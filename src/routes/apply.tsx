@@ -33,6 +33,10 @@ import { programs, NEXT_COHORT, REGISTRATION_OPENS, CLASSES_START, REGISTRATION_
 import { isRegistrationOpen } from "@/lib/registration";
 import { cn } from "@/lib/utils";
 import { PaymentScreen } from "@/components/site/PaymentScreen";
+import { RegistrationErrorScreen } from "@/components/site/RegistrationErrorScreen";
+
+// Shows the full-page registration notice instead of the form while true.
+const SHOW_REGISTRATION_NOTICE = true;
 
 export const Route = createFileRoute("/apply")({
   validateSearch: (search: Record<string, unknown>): { track?: string } =>
@@ -124,6 +128,7 @@ function ApplyPage() {
   if (submitted && !submitted.utr) return <PaymentScreen id={submitted.id} name={submitted.name} onPaid={(utr) => { setSubmitted({ ...submitted, utr }); scrollTop(); }} />;
   if (submitted) return <SuccessScreen {...submitted} />;
   if (!isRegistrationOpen()) return <RegistrationClosed />;
+  if (SHOW_REGISTRATION_NOTICE) return <RegistrationErrorScreen />;
 
   const progress = ((step + 1) / STEPS.length) * 100;
   const selectedTrack = watch("track");
