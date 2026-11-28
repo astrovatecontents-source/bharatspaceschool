@@ -40,10 +40,6 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
-  --color-notice: var(--notice);
-  --color-notice-foreground: var(--notice-foreground);
-  --color-notice-muted: var(--notice-muted);
-  --color-notice-tip: var(--notice-tip);
   --color-success-foreground: var(--success-foreground);
   --color-deep: var(--deep);
   --color-logo-tile: var(--logo-tile);
@@ -75,10 +71,6 @@
 }
 
 :root {
-  --notice: oklch(1 0 0);
-  --notice-foreground: oklch(0.37 0.04 257);
-  --notice-muted: oklch(0.42 0.02 257);
-  --notice-tip: oklch(0.98 0.03 90);
   --radius: 0.875rem;
 
   --background: rgb(5 6 15);
@@ -448,24 +440,4 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-
-/* Isolated light palette for the registration and payment experience. */
-.registration-paper {
-  --background: var(--notice);
-  --foreground: var(--notice-foreground);
-  --muted-foreground: var(--notice-muted);
-  --secondary: oklch(0.96 0.005 257);
-  --secondary-foreground: var(--notice-foreground);
-  --surface: var(--notice);
-  --card: var(--notice);
-  --card-foreground: var(--notice-foreground);
-  --border: oklch(0.88 0.008 257);
-  --input: var(--border);
-  --accent: oklch(0.45 0.1 225);
-  --success: oklch(0.45 0.1 155);
-  --success-foreground: var(--notice);
-  --destructive: oklch(0.5 0.2 25);
-  background: var(--background);
-  color: var(--foreground);
 }

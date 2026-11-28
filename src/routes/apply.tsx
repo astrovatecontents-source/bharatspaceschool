@@ -6,7 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CalendarClock,
-  Layers3,
+  CalendarDays,
   Check,
   CheckCircle2,
   ClipboardCheck,
@@ -33,7 +33,6 @@ import { programs, NEXT_COHORT, REGISTRATION_OPENS, CLASSES_START, REGISTRATION_
 import { isRegistrationOpen } from "@/lib/registration";
 import { cn } from "@/lib/utils";
 import { PaymentScreen } from "@/components/site/PaymentScreen";
-import { Logo } from "@/components/site/Logo";
 
 export const Route = createFileRoute("/apply")({
   validateSearch: (search: Record<string, unknown>): { track?: string } =>
@@ -132,27 +131,52 @@ function ApplyPage() {
   const motivationLength = watch("motivation")?.length ?? 0;
 
   return (
-    <section className="registration-paper overflow-hidden">
-      <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24">
-        <header className="text-center">
-          <div className="relative mx-auto w-fit">
-            <Layers3 className="size-24 text-notice-muted" strokeWidth={1.25} />
-            <span className="absolute -bottom-1 -right-3 grid size-10 place-items-center rounded-md border border-primary/30 bg-notice-tip text-primary">
-              <Rocket className="size-6" />
-            </span>
-          </div>
-          <h1 className="mt-8 font-sans text-2xl font-medium sm:text-3xl">BSSTI Registration</h1>
-          <p className="mt-3 text-base text-muted-foreground">{NEXT_COHORT}</p>
-          <p className="mt-2 text-sm text-muted-foreground">IIT Hyderabad · IIST Thiruvananthapuram</p>
-          <span className="mt-8 inline-flex items-center gap-2 rounded-md border border-primary/30 bg-notice-tip px-3 py-1.5 text-sm">
-            <CheckCircle2 className="size-4 text-primary" /> Registration open now
-          </span>
-          <p className="mt-4 text-sm leading-7 text-muted-foreground">
-            One-time registration fee {REGISTRATION_FEE} · Online<br />Classes start {CLASSES_START}
+    <section className="hero-beam overflow-hidden">
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.8fr_1.4fr] lg:py-20">
+        <aside className="lg:sticky lg:top-32 lg:self-start">
+          <p className="eyebrow">Apply · {NEXT_COHORT} cohort</p>
+          <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">
+            Your launch sequence <span className="text-gradient">starts here</span>
+          </h1>
+          <p className="mt-4 text-muted-foreground">
+            Takes about 10 minutes. Your details help us place you in the right academic pathway.
           </p>
-        </header>
+          <ol className="mt-8 hidden space-y-3 lg:block">
+            {STEPS.map((s, i) => (
+              <li
+                key={s.title}
+                className={cn(
+                  "flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm transition-all",
+                  i === step
+                    ? "border-primary/50 bg-primary/10 text-foreground"
+                    : i < step
+                      ? "border-border text-foreground"
+                      : "border-border text-muted-foreground",
+                )}
+              >
+                <span
+                  className={cn(
+                    "grid size-8 place-items-center rounded-full",
+                    i < step ? "bg-success text-success-foreground" : i === step ? "bg-saffron text-primary-foreground" : "bg-secondary",
+                  )}
+                >
+                  {i < step ? <Check className="size-4" /> : <s.icon className="size-4" />}
+                </span>
+                {s.title}
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 hidden rounded-2xl border border-accent/30 bg-accent/5 p-4 text-sm lg:block">
+            <p className="flex items-center gap-2 font-semibold text-accent">
+              <CalendarDays className="size-4" /> Key dates
+            </p>
+            <p className="mt-1 text-muted-foreground">Registration open now</p>
+            <p className="text-muted-foreground">Classes start {CLASSES_START} · Online</p>
+            <p className="text-muted-foreground">One-time registration fee {REGISTRATION_FEE}</p>
+          </div>
+        </aside>
 
-        <div className="mt-12 border-t border-border pt-8">
+        <div className="glass rounded-[2rem] p-5 shadow-card sm:p-8">
           {/* Progress */}
           <div>
             <div className="flex items-center justify-between text-sm">
@@ -384,9 +408,6 @@ function ApplyPage() {
               )}
             </div>
           </form>
-        </div>
-        <div className="mt-16 flex justify-center">
-          <div className="rounded-md bg-deep px-4 py-2"><Logo compact /></div>
         </div>
       </div>
     </section>
