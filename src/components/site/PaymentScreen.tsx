@@ -21,10 +21,10 @@ export function PaymentScreen({ id, name, onPaid }: { id: string; name: string; 
   };
 
   return (
-    <section className="hero-beam overflow-hidden">
+    <section className="registration-paper overflow-hidden">
       <div className="relative mx-auto max-w-md px-4 py-12 sm:py-16">
         <p className="eyebrow text-center">Step 2 of 2 · Registration fee</p>
-        <div className="glass mt-5 rounded-[2rem] p-6 text-center shadow-card sm:p-8">
+        <div className="mt-5 p-6 text-center sm:p-8">
           <h1 className="font-display text-2xl font-extrabold tracking-wide">{PAYEE_NAME}</h1>
           <p className="mt-1 text-sm text-accent">( {PAYEE_SUBTITLE} )</p>
           <p className="mt-4 text-sm text-muted-foreground">Hi {name}, pay the one-time fee for {NEXT_COHORT}</p>
@@ -50,7 +50,7 @@ export function PaymentScreen({ id, name, onPaid }: { id: string; name: string; 
           </button>
         </div>
 
-        <div className="glass mt-5 rounded-[2rem] p-6 shadow-card">
+        <div className="mt-5 border-t border-border p-6">
           <p className="font-semibold">After paying, enter your UTR number</p>
           <p className="mt-1 text-sm text-muted-foreground">Find the 12-digit UTR / UPI reference number in your payment app's receipt.</p>
           <Input

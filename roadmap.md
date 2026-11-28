@@ -6,6 +6,8 @@
 - [x] Realistic photos for learner stories
 
 ## Current
-- [ ] Registration date → 1 Dec 2026 everywhere
-- [ ] Apply buttons show "BSSTI registration not open yet" popup until 1 Dec
+- [x] Registration date → 1 Dec 2026 (superseded by user request to open registration on 27 Nov)
+- [x] Closed-registration popup (superseded by live registration)
 - [ ] Home hero: Masai-style auto-sliding banner, all BSSTI slides with images
+
+- [ ] Match registration to the white, centered reference without disabling the form or payment
