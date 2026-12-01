@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useLocation,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
@@ -137,18 +138,20 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const isAdmissionsPortal = pathname === "/apply";
 
   return (
     <QueryClientProvider client={queryClient}>
       <RegistrationNoticeProvider>
-      <SiteBackdrop />
-      <Navbar />
-      <main className="pb-20 sm:pb-0">
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-      </main>
-      <Footer />
-      <FloatingContact />
+        {!isAdmissionsPortal && <SiteBackdrop />}
+        {!isAdmissionsPortal && <Navbar />}
+        <main className={isAdmissionsPortal ? "" : "pb-20 sm:pb-0"}>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </main>
+        {!isAdmissionsPortal && <Footer />}
+        {!isAdmissionsPortal && <FloatingContact />}
       </RegistrationNoticeProvider>
     </QueryClientProvider>
   );

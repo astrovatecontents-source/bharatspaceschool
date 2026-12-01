@@ -225,6 +225,70 @@
   background-size: 56px 56px;
 }
 
+/* Light admissions portal used only on /apply, matching the supplied reference. */
+.admissions-portal {
+  --background: oklch(0.982 0.003 250);
+  --foreground: oklch(0.25 0.035 260);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.56 0.22 355);
+  --primary-glow: oklch(0.65 0.2 350);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.56 0.22 355);
+  --accent-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.007 250);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.94 0.008 250);
+  --muted-foreground: oklch(0.5 0.025 260);
+  --success: oklch(0.53 0.14 150);
+  --success-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.56 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --logo-tile: oklch(1 0 0);
+  --border: oklch(0.88 0.008 250);
+  --input: oklch(0.84 0.01 250);
+  --ring: var(--primary);
+  --gradient-saffron: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-headline: linear-gradient(100deg, var(--primary), var(--primary-glow));
+  --gradient-card: linear-gradient(180deg, var(--card), var(--card));
+  --shadow-saffron: 0 10px 28px -14px color-mix(in oklab, var(--primary) 55%, transparent);
+  --shadow-card: 0 8px 24px -18px oklch(0.25 0.035 260 / 28%);
+  --admissions-logo-bg: oklch(0.16 0.025 265);
+}
+
+.admissions-portal h1,
+.admissions-portal h2,
+.admissions-portal h3,
+.admissions-portal h4 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
+}
+
+.admissions-logo-tile {
+  background: var(--admissions-logo-bg);
+}
+
+.admissions-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.admissions-portal main > div,
+.admissions-portal section,
+.admissions-portal article {
+  min-width: 0;
+}
+
+.admissions-portal input,
+.admissions-portal select,
+.admissions-portal textarea {
+  max-width: 100%;
+}
+
 /* Site backdrop (Masai-style): fixed faint 80px grid, faded out toward the edges. */
 .site-grid {
   position: fixed;

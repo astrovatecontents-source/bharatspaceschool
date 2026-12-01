@@ -2,8 +2,11 @@
 export const UPI_ID = "bishnuastrovatespace@fam";
 export const PAYEE_NAME = "BHARAT SPACE SCHOOL";
 export const PAYEE_SUBTITLE = "IIT Hyderabad · IIST Thiruvananthapuram";
-/** The only amount ever charged: the one-time BSSTI registration fee. */
-export const REGISTRATION_AMOUNT = 1499;
+/** The only charge: ₹1,500 registration plus 18% GST. */
+export const REGISTRATION_BASE_AMOUNT = 1500;
+export const REGISTRATION_GST_RATE = 0.18;
+export const REGISTRATION_GST_AMOUNT = Math.round(REGISTRATION_BASE_AMOUNT * REGISTRATION_GST_RATE);
+export const REGISTRATION_AMOUNT = REGISTRATION_BASE_AMOUNT + REGISTRATION_GST_AMOUNT;
 
 export function upiPayLink(applicationId: string): string {
   const params = new URLSearchParams({

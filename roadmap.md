@@ -2,10 +2,14 @@
 
 - [x] Remove all programmes (user will supply them); show "announced soon" states
 - [x] Background exactly like masaischool.com (near-black, faint grid, blue spotlight)
-- [x] Partner strip with real logos + names: Skyroot Aerospace, Agnikul Cosmos, Blue Origin, IIRS-ISRO, Astrovate Space, OM Space, Rocket Lab, WSW organisation, Apogee Rockets Space
+- [x] Partner strip with real logos + names
 - [x] Realistic photos for learner stories
+- [x] Home hero: Masai-style auto-sliding BSSTI banner
+- [x] Registration opens 1 Dec 2026
 
 ## Current
-- [ ] Registration date → 1 Dec 2026 everywhere
-- [ ] Apply buttons show "BSSTI registration not open yet" popup until 1 Dec
-- [ ] Home hero: Masai-style auto-sliding banner, all BSSTI slides with images
+- [ ] Rebuild Apply as the supplied light admissions-portal design
+- [ ] Store registrations and export participant emails for the owner
+- [ ] Require private Class 10 and Class 12 marksheet PDF uploads
+- [ ] Charge ₹1,500 + ₹270 GST = ₹1,770 everywhere
+- [ ] Verify the complete application and payment-reference flow

@@ -56,6 +56,19 @@ export const applicationSchema = personalSchema
   .merge(trackSchema)
   .merge(motivationSchema);
 
+export const MAX_MARKSHEET_BYTES = 10 * 1024 * 1024;
+
+export const marksheetSchema = z
+  .custom<File>((value) => typeof File !== "undefined" && value instanceof File, "Choose a PDF file")
+  .refine((file) => file.type === "application/pdf", "Only PDF files are accepted")
+  .refine((file) => file.size > 0, "The selected PDF is empty")
+  .refine((file) => file.size <= MAX_MARKSHEET_BYTES, "PDF must be 10 MB or smaller");
+
+export const documentsSchema = z.object({
+  class10Marksheet: marksheetSchema,
+  class12Marksheet: marksheetSchema,
+});
+
 export type ApplicationValues = z.infer<typeof applicationSchema>;
 export type ApplicationInput = z.input<typeof applicationSchema>;
 

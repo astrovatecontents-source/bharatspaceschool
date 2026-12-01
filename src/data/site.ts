@@ -27,9 +27,9 @@ export const CONTACT = {
   email: "admissionbharatspaceschool@gmail.com",
 };
 /** BSSTI has no scholarship test — registration is a fixed one-time fee. */
-export const REGISTRATION_OPENS = "27 November 2026";
+export const REGISTRATION_OPENS = "1 December 2026";
 export const CLASSES_START = "1 February 2027";
-export const REGISTRATION_FEE = "₹1,499";
+export const REGISTRATION_FEE = "₹1,770 (incl. 18% GST)";
 export const NEXT_COHORT = "BSSTI 2027 – Batch 01";
 
 export interface Collaborator {
@@ -90,7 +90,7 @@ export const bsstiSlides: {
     tag: "BSSTI 2027 · Batch 01",
     title: "Registration is now open",
     text: "Bharat Space Science & Technology Internship — building India's next generation of space innovators.",
-    chips: ["Open now", "₹1,499 one-time", "Online"],
+    chips: ["Open now", "₹1,770 incl. GST", "Online"],
     image: frameSolar.url,
     cta: "Explore Now",
   },
@@ -127,6 +127,19 @@ export const bsstiSlides: {
   },
 ];
 
+export const admissionHighlights = [
+  { title: "3-month online programme", text: "Structured live learning from February–April 2027", image: iithCampus.url },
+  { title: "Six academic pathways", text: "A curriculum matched to your educational background", image: frameOrbits.url },
+  { title: "Guided capstone project", text: "Build and present work in your chosen specialisation", image: frameSolar.url },
+  { title: "Weekly live learning", text: "Thursday, Saturday and Sunday sessions", image: iistCampus.url },
+];
+
+export const admissionProcess = [
+  { title: "Submit Your Application", text: "Share your personal, education and programme details" },
+  { title: "Upload Your Marksheets", text: "Class 10 and Class 12 marksheets are required as PDFs" },
+  { title: "Secure Your Seat", text: "Pay ₹1,500 + ₹270 GST and submit your payment reference" },
+];
+
 export const placementMetrics = {
   supportPercent: 100,
   averagePackageLpa: 8.5,
@@ -158,7 +171,7 @@ export const partners: { name: string; logo: string | null }[] = [
 
 export const steps = [
   { title: "Apply", text: "Fill a 10-minute application. No prior space experience needed." },
-  { title: "Register", text: "Pay the one-time ₹1,499 registration fee — registration is open now." },
+  { title: "Register", text: "Pay ₹1,500 + ₹270 GST (₹1,770 total) — registration is open now." },
   { title: "Learn", text: "Train live with industry mentors through hands-on, project-first modules." },
   { title: "Intern", text: "Work on real missions with Astrovate Space or a partner organisation." },
   { title: "Get Hired", text: "Get placement support till you land a role in India's space economy." },
@@ -219,7 +232,7 @@ export const faqs = [
   },
   {
     q: "What does the programme cost?",
-    a: "BSSTI has a one-time registration fee of ₹1,499. No stipend is offered. The refund and cancellation policy will be shared before payment.",
+    a: "BSSTI registration costs ₹1,500 + 18% GST (₹270), for a one-time total of ₹1,770. No stipend is offered. The refund and cancellation policy will be shared before payment.",
   },
   {
     q: "Is the internship guaranteed?",
@@ -288,7 +301,7 @@ export const bsstiDetails = {
     ["Duration", "3 Months"],
     ["Learning Period", "February–April 2027"],
     ["Mode", "Online"],
-    ["Registration Fee", "₹1,499 (one-time)"],
+    ["Registration Fee", "₹1,500 + ₹270 GST = ₹1,770 (one-time)"],
     ["Stipend", "No stipend is offered"],
     ["Organiser", "Bharat Space School"],
   ] as [string, string][],

@@ -85,7 +85,7 @@ function BsstiPage() {
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted-foreground">
               <span><strong className="text-foreground">3 Months</strong> · Online</span>
               <span>Classes start <strong className="text-foreground">1 Feb 2027</strong></span>
-              <span>Fee <strong className="text-foreground">₹1,499</strong> one-time</span>
+              <span>Fee <strong className="text-foreground">₹1,770</strong> incl. GST</span>
             </div>
           </div>
 
@@ -204,8 +204,8 @@ function BsstiPage() {
         </Section>
         <Section n={11} title="Institutional Collaboration">{d.collaboration.map((p) => <p key={p}>{p}</p>)}</Section>
         <Section n={12} title="Programme Fee & Registration">
-          <p className="text-2xl font-bold text-foreground">One-time registration fee: ₹1,499</p>
-          <p>The fee covers participation in the Bharat Space School programme as specified in its published terms.</p>
+          <p className="text-2xl font-bold text-foreground">One-time total: ₹1,770</p>
+          <p>Registration fee ₹1,500 + 18% GST ₹270. The fee covers participation in the Bharat Space School programme as specified in its published terms.</p>
           <Bullets items={d.fee} />
         </Section>
         <Section n={13} title="Why Choose BSSTI?"><Bullets items={d.why} /></Section>
