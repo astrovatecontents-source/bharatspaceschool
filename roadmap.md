@@ -8,8 +8,4 @@
 - [x] Registration opens 1 Dec 2026
 
 ## Current
-- [ ] Rebuild Apply as the supplied light admissions-portal design
-- [ ] Store registrations and export participant emails for the owner
-- [ ] Require private Class 10 and Class 12 marksheet PDF uploads
-- [ ] Charge ₹1,500 + ₹270 GST = ₹1,770 everywhere
-- [ ] Verify the complete application and payment-reference flow
+- [x] Replace the discontinued website on every URL with an official relocation notice and direct link to the new website; supersedes further registration-page work here.

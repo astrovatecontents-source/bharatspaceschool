@@ -19,6 +19,12 @@ import frameSolar from "@/assets/updates/mission-frame-24.jpg.asset.json";
 import frameOrbits from "@/assets/updates/mission-frame-14.jpg.asset.json";
 
 export const WHATSAPP_LINK = "https://chat.whatsapp.com/HeTX4ovgntt9nWVGzsN2RK";
+export const SITE_RELOCATION = {
+  active: true,
+  url: "https://sites.google.com/view/bharatspaceschool/home",
+  title: "Our website has moved",
+  message: "Due to technical issues, this website has been discontinued. Bharat Space School has moved to a new official website. Please visit our updated website for programme information, registration and further announcements.",
+};
 export const CONTACT = {
   phones: [
     { display: "076080 14215", tel: "+917608014215" },

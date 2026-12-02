@@ -33,3 +33,4 @@ use the editor.
 - All marketing content (programs, stats, partners, testimonials, FAQs, alumni, key dates) lives in `src/data/site.ts`; pages read from it so copy changes happen in one place.
 - Apply form validation lives in `src/lib/application-schema.ts` (zod, one schema per step) with tests beside it; keep UI and rules separate so rules stay testable.
 - Shared site chrome (navbar, footer, floating WhatsApp/Apply buttons) is rendered once in `src/routes/__root.tsx`.
+- The root checks the relocation setting in `src/data/site.ts` before mounting page content; this disables old forms and payment screens on every URL while showing the same official notice.

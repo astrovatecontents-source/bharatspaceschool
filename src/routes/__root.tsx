@@ -17,6 +17,8 @@ import { Footer } from "@/components/site/Footer";
 import { FloatingContact } from "@/components/site/FloatingContact";
 import { SiteBackdrop } from "@/components/site/SiteBackdrop";
 import { RegistrationNoticeProvider } from "@/components/site/RegistrationNotice";
+import { WebsiteMoved } from "@/components/site/WebsiteMoved";
+import { SITE_RELOCATION } from "@/data/site";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -140,6 +142,9 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useLocation({ select: (location) => location.pathname });
   const isAdmissionsPortal = pathname === "/apply";
+
+  // During relocation, do not mount old pages, forms, payment controls or site chrome.
+  if (SITE_RELOCATION.active) return <WebsiteMoved />;
 
   return (
     <QueryClientProvider client={queryClient}>
